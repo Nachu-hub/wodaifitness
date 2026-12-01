@@ -3,7 +3,7 @@
    zgodę w tej przeglądarce (localStorage, bez cookies). */
 (function(){
   "use strict";
-  var KEY="wf_regulamin_2026-11", INSTR={oh15gMd5uZZ4uTGr5:"Jakub Nachyła",XdePtHMeZuQZpZiy5:"Kuba Strządała"};
+  var KEY="wf_regulamin_2026-11"+(document.documentElement.getAttribute("data-oferta")==="diagnostyka"?"-diag":""), INSTR={oh15gMd5uZZ4uTGr5:"Jakub Nachyła",XdePtHMeZuQZpZiy5:"Kuba Strządała"};
   var pending=null, modal=null;
 
   function ok(){ try{ return !!localStorage.getItem(KEY) || !!sessionStorage.getItem(KEY); }catch(e){ return false; } }
@@ -29,17 +29,28 @@
     document.head.appendChild(s);
   }
 
+  /* Strona testów (<html data-oferta="diagnostyka">) ma własne zasady: diagnostyka i abonament, nie lekcje. */
+  function diag(){ return document.documentElement.getAttribute("data-oferta")==="diagnostyka"; }
+
   function form(instr){
+    var d=diag();
     return '<h2>Zanim zarezerwujesz</h2>'+
-      '<p class="wf-who">'+(instr?'Stroną umowy będzie '+instr+'. ':'')+'Rezerwacja w kalendarzu oznacza zawarcie umowy na lekcję.</p>'+
+      '<p class="wf-who">'+(instr?'Stroną umowy będzie '+instr+'. ':'')+'Rezerwacja w kalendarzu oznacza zawarcie umowy na '+(d?'diagnostykę':'lekcję')+'.</p>'+
+      (d?
+      '<ul>'+
+      '<li>Diagnostyka 280 zł za 2 spotkania: wszystkie próby z Twojego testu i plan przygotowań. Płatna jednorazowo. Potem abonament od 430 zł miesięcznie, od 2 spotkań.</li>'+
+      '<li>Odwołanie co najmniej 24 h przed spotkaniem: spotkanie nie przepada. Później albo nieobecność: spotkanie jest wykorzystane. Odwołuje trener: umawiamy inny termin.</li>'+
+      '<li>Płatność przelewem lub BLIK-iem, bez gotówki. Jeśli w Twoim teście jest pływanie, bilet na basen kupujesz osobno.</li>'+
+      '<li>Przy zakupie na odległość masz 14 dni na odstąpienie od umowy (nie dotyczy spotkań z ustalonym terminem).</li>'+
+      '</ul>':
       '<ul>'+
       '<li>Lekcja 45 min 120 zł, 60 min 140 zł. Pakiet 5 lekcji: 550 zł (45 min) lub 650 zł (60 min), ważny 10 tygodni, potem voucher na 90 dni.</li>'+
       '<li>Odwołanie do 24 h przed lekcją jest bezpłatne. Później lekcja jest płatna. Nagła choroba lub wypadek zgłoszone przed lekcją: bez opłaty.</li>'+
       '<li>Płatność przelewem, BLIK-iem albo gotówką na miejscu, przed lekcją. Bilet na basen kupujesz osobno.</li>'+
       '<li>Z pakietu możesz zrezygnować w każdej chwili ze zwrotem za niewykorzystane lekcje. Przy zakupie na odległość masz też 14 dni na odstąpienie od umowy (nie dotyczy lekcji z ustalonym terminem).</li>'+
-      '</ul>'+
+      '</ul>')+
       '<label><input type="checkbox" class="wf-c1"><span>Przeczytałem/-am <a href="regulamin.html" target="_blank" rel="noopener">Regulamin</a> i <a href="polityka-prywatnosci.html" target="_blank" rel="noopener">Politykę prywatności</a> i akceptuję Regulamin.</span></label>'+
-      '<label><input type="checkbox" class="wf-c2"><span>Chcę zacząć zajęcia przed upływem 14 dni od rezerwacji. Wiem, że po odbytej lekcji tracę prawo odstąpienia w jej zakresie, a przy odstąpieniu od pakietu w trakcie płacę za odbyte lekcje proporcjonalnie.</span></label>'+
+      '<label><input type="checkbox" class="wf-c2"><span>'+(d?'Chcę zacząć przed upływem 14 dni od rezerwacji. Wiem, że po odbytym spotkaniu tracę prawo odstąpienia w jego zakresie.':'Chcę zacząć zajęcia przed upływem 14 dni od rezerwacji. Wiem, że po odbytej lekcji tracę prawo odstąpienia w jej zakresie, a przy odstąpieniu od pakietu w trakcie płacę za odbyte lekcje proporcjonalnie.')+'</span></label>'+
       '<div class="wf-act"><button type="button" class="wf-go" disabled>Przejdź do kalendarza</button><button type="button" class="wf-no">Wróć</button></div>';
   }
 
