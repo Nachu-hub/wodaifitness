@@ -3,7 +3,7 @@
    zgodę w tej przeglądarce (localStorage, bez cookies). */
 (function(){
   "use strict";
-  var KEY="wf_regulamin_2026-11"+(document.documentElement.getAttribute("data-oferta")==="diagnostyka"?"-diag":""), INSTR={oh15gMd5uZZ4uTGr5:"Jakub Nachyła",XdePtHMeZuQZpZiy5:"Kuba Strządała"};
+  var KEY="wf_regulamin_2026-11"+(document.documentElement.getAttribute("data-oferta")==="diagnostyka"?"-diag":""), INSTR={oh15gMd5uZZ4uTGr5:"Jakub Nachyła",XdePtHMeZuQZpZiy5:"Kuba Strządała",LEUizwAQN2vpZLUg6:"Izabela Kusak"};
   var pending=null, modal=null;
 
   function ok(){ try{ return !!localStorage.getItem(KEY) || !!sessionStorage.getItem(KEY); }catch(e){ return false; } }
