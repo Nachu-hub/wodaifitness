@@ -5,7 +5,7 @@
 (function(){
   "use strict";
   var SITE="wodaifitness"; /* nazwa konta: https://SITE.goatcounter.com */
-  var CAL={oh15gMd5uZZ4uTGr5:"jakub",XdePtHMeZuQZpZiy5:"kuba"};
+  var CAL={oh15gMd5uZZ4uTGr5:"jakub",XdePtHMeZuQZpZiy5:"kuba",LEUizwAQN2vpZLUg6:"iza"};
   var WHO={dziecko:"kuba",zero:"kuba",plywa:"jakub",sluzby:"jakub"};
   var last=null;
 
