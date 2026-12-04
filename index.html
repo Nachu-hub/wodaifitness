@@ -19,7 +19,7 @@
 <meta name="theme-color" content="#FFFFFF">
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": ["LocalBusiness", "SportsActivityLocation"], "@id": "https://wodaifitness.pl/#firma", "name": "Woda & Fitness Jakub Nachyła", "description": "Indywidualne lekcje pływania dla dzieci, dorosłych i triathlonistów oraz przygotowanie do testu sprawnościowego do straży.", "url": "https://wodaifitness.pl/", "image": "https://wodaifitness.pl/og.jpg", "telephone": "+48691325011", "email": "wodaifitness@gmail.com", "priceRange": "120–230 zł", "address": {"@type": "PostalAddress", "streetAddress": "ul. Wisławy Szymborskiej 1", "postalCode": "43-230", "addressLocality": "Goczałkowice-Zdrój", "addressRegion": "śląskie", "addressCountry": "PL"}, "areaServed": ["Goczałkowice-Zdrój", "Pszczyna"], "sameAs": ["https://www.instagram.com/jakubnachyla/"], "founder": {"@type": "Person", "name": "Jakub Nachyła"}, "employee": [{"@type": "Person", "name": "Jakub Nachyła"}, {"@type": "Person", "name": "Kuba Strządała"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": ["LocalBusiness", "SportsActivityLocation"], "@id": "https://wodaifitness.pl/#firma", "name": "Woda & Fitness Jakub Nachyła", "description": "Indywidualne lekcje pływania dla dzieci, dorosłych i triathlonistów oraz przygotowanie do testu sprawnościowego do straży.", "url": "https://wodaifitness.pl/", "image": "https://wodaifitness.pl/og.jpg", "telephone": "+48691325011", "email": "wodaifitness@gmail.com", "priceRange": "120–230 zł", "address": {"@type": "PostalAddress", "streetAddress": "ul. Wisławy Szymborskiej 1", "postalCode": "43-230", "addressLocality": "Goczałkowice-Zdrój", "addressRegion": "śląskie", "addressCountry": "PL"}, "areaServed": ["Goczałkowice-Zdrój", "Pszczyna"], "sameAs": ["https://www.instagram.com/jakubnachyla/"], "founder": {"@type": "Person", "name": "Jakub Nachyła"}, "employee": [{"@type": "Person", "name": "Jakub Nachyła"}, {"@type": "Person", "name": "Kuba Strządała"}, {"@type": "Person", "name": "Izabela Kusak"}]}</script>
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -652,7 +652,8 @@ details p{padding:0 48px 22px 0;color:var(--muted)}
 .contact .k{font-size:.72rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--deep-muted)}
 .contact .v{font-size:1.1rem;overflow-wrap:anywhere}
 .contact a{color:var(--deep-fg)}
-.coaches{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.coaches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media (max-width:1100px){.coaches{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .coach-card{background:var(--deep-card)}
 .coach-card{display:flex;flex-direction:column;gap:12px;padding:30px;border:1px solid var(--deep-line);border-radius:4px;min-width:0}
 .coach-card.main{background:var(--deep-card)}
@@ -796,6 +797,7 @@ footer a:hover{color:var(--deep-fg)}
           <div class="po-cta">
             <a class="btn btn-k" href="https://calendar.app.google/XdePtHMeZuQZpZiy5" target="_blank" rel="noopener"><img class="bface" src="img/twarz-kuba-basen.jpg" alt="" width="56" height="56">Dziecko lub od zera <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
             <a class="btn btn-j" href="https://calendar.app.google/oh15gMd5uZZ4uTGr5" target="_blank" rel="noopener"><img class="bface" src="img/twarz-jakub.jpg" alt="" width="56" height="56">Technika i triathlon <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
+            <a class="btn btn-i" href="https://calendar.app.google/LEUizwAQN2vpZLUg6" target="_blank" rel="noopener"><img class="bface" src="img/twarz-iza.jpg" alt="" width="56" height="56">Dni powszednie <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
           </div>
         </div>
         <div class="picker-cal" id="picker-cal" hidden>
@@ -839,7 +841,7 @@ footer a:hover{color:var(--deep-fg)}
       <div class="sec-head">
         <p class="label">Cennik</p>
         <h2 class="cond">Ile to kosztuje</h2>
-        <p>Ta sama cena u obu instruktorów. Płacisz za lekcję z instruktorem, bilet wstępu na basen kupujesz osobno w kasie pływalni.</p>
+        <p>Ta sama cena u każdego instruktora. Płacisz za lekcję z instruktorem, bilet wstępu na basen kupujesz osobno w kasie pływalni.</p>
       </div>
       <div class="pricing">
         <div class="table">
@@ -1143,7 +1145,7 @@ footer a:hover{color:var(--deep-fg)}
     <div>
       <p class="label">Rezerwacja</p>
       <h2 class="cond">Zarezerwuj pierwszą lekcję</h2>
-      <p class="lead">Wybierz według tego, kto będzie pływał. Ta sama cena i zasady u obu instruktorów. Nie wiesz, do kogo? Zadzwoń lub napisz SMS: <a href="tel:+48691325011">691 325 011</a>.</p>
+      <p class="lead">Wybierz według tego, kto będzie pływał. Ta sama cena i zasady u każdego instruktora. Nie wiesz, do kogo? Zadzwoń lub napisz SMS: <a href="tel:+48691325011">691 325 011</a>.</p>
     </div>
     <div class="coaches">
       <article class="coach-card">
@@ -1161,6 +1163,15 @@ footer a:hover{color:var(--deep-fg)}
         <h3 class="cond tname"><span class="dot dot-j" aria-hidden="true"></span>Dorośli, którzy już pływają</h3>
         <p>Doskonalenie techniki, kraul dla triathlonistów, test sprawnościowy do służb.</p>
         <a class="btn btn-j" href="https://calendar.app.google/oh15gMd5uZZ4uTGr5" target="_blank" rel="noopener"><img class="bface" src="img/twarz-jakub.jpg" alt="" width="56" height="56">Terminy Jakuba
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+        </a>
+      </article>
+      <article class="coach-card">
+        <div class="rope rope-i" aria-hidden="true"></div>
+        <p class="k">Uczy Izabela Kusak</p>
+        <h3 class="cond tname"><span class="dot dot-i" aria-hidden="true"></span>Dzieci i dorośli w dni powszednie</h3>
+        <p>Dzieci od 6 lat i dorośli, od pierwszych kroków w wodzie po technikę. Zajęcia od poniedziałku do piątku.</p>
+        <a class="btn btn-i" href="https://calendar.app.google/LEUizwAQN2vpZLUg6" target="_blank" rel="noopener"><img class="bface" src="img/twarz-iza.jpg" alt="" width="56" height="56">Terminy Izy
           <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
         </a>
       </article>
@@ -1261,7 +1272,7 @@ footer a:hover{color:var(--deep-fg)}
   }
 
   /* dobierz zajęcia */
-  var L1="https://calendar.app.google/oh15gMd5uZZ4uTGr5", L2="https://calendar.app.google/XdePtHMeZuQZpZiy5";
+  var L1="https://calendar.app.google/oh15gMd5uZZ4uTGr5", L2="https://calendar.app.google/XdePtHMeZuQZpZiy5", L3="https://calendar.app.google/LEUizwAQN2vpZLUg6";
   /* osobne strony 45 min wymagają płatnego planu Google; na razie puste = jedna strona na instruktora, długość podawana przy rezerwacji */
   var L1_45="", L2_45="";
   var WJ='<span class="who who-j"><img src="img/twarz-jakub.jpg" alt="" width="56" height="56">Jakub Nachyła</span>', WK='<span class="who who-k"><img src="img/twarz-kuba-basen.jpg" alt="" width="56" height="56">Kuba Strządała</span>';
@@ -1304,12 +1315,12 @@ footer a:hover{color:var(--deep-fg)}
     } else if(state.who==="dziecko"){
       h="Lekcje dla dziecka"; p="Dzieci od 6 lat, każdy poziom: od oswojenia z wodą po doskonalenie techniki u dzieci, które już pływają kraulem. Dziecko ma mniej niż 6 lat? Zacznij od lekcji próbnej.";
       tg=true; pr=prices(true); who="Uczy "+WK; cta=btn(L2,"Zobacz wolne terminy","k");
-      notes=[state.pkg?"":LEN,'Żaden termin nie pasuje? Zadzwoń lub napisz SMS do Kuby: <a href="tel:+48602467372">602 467 372</a>.'];
+      notes=[state.pkg?"":LEN,'W dni powszednie dzieci uczy też Izabela Kusak: <a href="'+L3+'" target="_blank" rel="noopener">zobacz terminy Izy</a>.','Żaden termin nie pasuje? Zadzwoń lub napisz SMS do Kuby: <a href="tel:+48602467372">602 467 372</a>.'];
       if(!state.pkg) notes.push('Dwoje dzieci na podobnym poziomie? Możliwa <a href="#cennik">lekcja w dwójkę</a>: 200\u00a0zł za 45\u00a0min, umawiana telefonicznie.');
     } else if(state.who==="zero"){
       h="Nauka pływania od zera"; p="Od pierwszego wejścia do wody do swobodnego pływania. Bez grupy, w Twoim tempie i bez oceniania.";
       tg=true; pr=prices(false); who="Uczy "+WK; cta=btn(L2,"Zobacz wolne terminy","k");
-      notes=[state.pkg?"":LEN,'Nie pasuje żaden termin? '+swap("j","Zobacz terminy Jakuba Nachyły")];
+      notes=[state.pkg?"":LEN,'Nie pasuje żaden termin? <a href="'+L3+'" target="_blank" rel="noopener">Zobacz terminy Izabeli Kusak</a> (dni powszednie) albo '+swap("j","terminy Jakuba Nachyły")+'.'];
     } else if(state.who==="plywa"){
       h="Technika i triathlon"; p="Oddech, ułożenie ciała, praca ramion. Pływasz dłużej i z mniejszym wysiłkiem, a w triathlonie wychodzisz z wody z siłami na rower.";
       tg=true; pr=prices(false); who="Prowadzi "+WJ; cta=btn(L1,"Zobacz wolne terminy","j");
