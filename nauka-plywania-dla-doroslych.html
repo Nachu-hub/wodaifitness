@@ -31,7 +31,7 @@
    "name": "Nie umiem pływać wcale. Mogę zacząć?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Tak. Dorosłych od zera prowadzi Kuba Strządała: zaczynacie od oswojenia z wodą i podstaw, w tempie, które Ci odpowiada."
+    "text": "Tak. Dorosłych od zera prowadzi Kuba Strządała, a w dni powszednie także Izabela Kusak: zaczynacie od oswojenia z wodą i podstaw, w tempie, które Ci odpowiada."
    }
   },
   {
@@ -87,7 +87,7 @@
    "name": "Kuba Strządała i Jakub Nachyła to ta sama osoba?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Nie, to dwie różne osoby. Dzieci od 6 lat i dorosłych, którzy dopiero zaczynają, uczy Kuba Strządała. Jakub Nachyła prowadzi dorosłych, którzy już przepłyną basen, triathlonistów i przygotowanie do testów do służb, a dzieci przygotowuje do zawodów. Od grudnia dzieci od 6 lat i dorosłych uczy też Izabela Kusak, w dni powszednie. Cena i zasady są u wszystkich takie same."
+    "text": "Nie, to dwie różne osoby. Dzieci od 6 lat i dorosłych, którzy dopiero zaczynają, uczy Kuba Strządała, a w dni powszednie także Izabela Kusak. Jakub Nachyła prowadzi dorosłych, którzy już przepłyną basen, triathlonistów i przygotowanie do testów do służb, a dzieci przygotowuje do zawodów. Cena i zasady są u wszystkich takie same."
    }
   },
   {
@@ -541,10 +541,10 @@ p{margin:0}
 .r .d{grid-column:1 / -1;color:var(--muted);font-size:var(--fs-sm)}
 .pair-note{margin:14px 0 4px;padding:12px 14px;border-left:3px solid var(--accent);background:var(--line);border-radius:0 8px 8px 0;font-size:var(--fs-sm);color:var(--fg)}
 /* instruktorzy: kolor = tor */
-:root{--jakub:#2F6BFF;--on-jakub:#FFFFFF;--kuba:#FF8A1F;--on-kuba:#0B1A33}
+:root{--jakub:#2F6BFF;--on-jakub:#FFFFFF;--kuba:#FF8A1F;--on-kuba:#0B1A33;--iza:#FF4FA3;--on-iza:#0B1A33}
 .who{--c:var(--accent);display:inline-flex;align-items:center;gap:8px;padding:2px 12px 2px 2px;border-radius:999px;font-weight:600;font-size:.86rem;line-height:1.25;white-space:nowrap;vertical-align:middle;color:var(--fg);border:1.5px solid var(--c);background:color-mix(in srgb,var(--c) 9%,transparent)}
 .who img{width:26px;height:26px;border-radius:50%;object-fit:cover;flex:none}
-.who-j{--c:var(--jakub)}.who-k{--c:var(--kuba)}
+.who-j{--c:var(--jakub)}.who-k{--c:var(--kuba)}.who-i{--c:var(--iza)}
 .picker-out .who{color:var(--deep-fg)}
 .coach-split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:-16px 0 40px}
 .cs{--c:var(--accent);display:flex;align-items:center;gap:18px;padding:20px 22px;border:1px solid var(--line);border-top:3px solid var(--c);border-radius:6px;background:var(--bg-2);color:var(--fg);text-decoration:none;transition:border-color .2s ease}
@@ -560,7 +560,7 @@ p{margin:0}
 @media (prefers-reduced-motion: reduce){.cs{transition:none}}
 .item .by{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .item .by .or{font-size:.85rem;color:var(--muted)}
-.btn-j{background:var(--jakub);color:var(--on-jakub)}.btn-k{background:var(--kuba);color:var(--on-kuba)}
+.btn-j{background:var(--jakub);color:var(--on-jakub)}.btn-k{background:var(--kuba);color:var(--on-kuba)}.btn-i{background:var(--iza);color:var(--on-iza)}
 .btn .bface{width:28px;height:28px;border-radius:50%;object-fit:cover;margin:-6px 0 -6px -10px;box-shadow:0 0 0 2px rgba(255,255,255,.9)}
 .rope{--c:var(--accent);flex:none;height:4px;background:var(--c)}
 .rope-j{--c:var(--jakub)}.rope-k{--c:var(--kuba)}
@@ -749,9 +749,10 @@ footer a:hover{color:var(--deep-fg)}
         <p class="label">Kryta Pływalnia Goczuś · Goczałkowice-Zdrój · ok. 6 km od Pszczyny</p>
         <h1 class="cond">Nauka pływania <em>dla dorosłych</em><span class="loc">Pszczyna i Goczałkowice-Zdrój</span></h1>
         <p class="lede">Dla dorosłych, którzy dopiero zaczynają albo boją się wody. Od pierwszego wejścia do wody do swobodnego pływania: bez grupy, w Twoim tempie i bez oceniania.</p>
-        <p class="by">Uczy <span class="who who-k"><img src="img/twarz-kuba-basen.jpg" alt="" width="56" height="56">Kuba Strządała</span></p>
+        <p class="by">Uczą <span class="who who-k"><img src="img/twarz-kuba-basen.jpg" alt="" width="56" height="56">Kuba Strządała</span> <span class="who who-i"><img src="img/twarz-iza.jpg" alt="" width="56" height="56">Izabela Kusak</span></p>
         <div class="cta">
-          <a class="btn btn-k" href="https://calendar.app.google/XdePtHMeZuQZpZiy5" target="_blank" rel="noopener"><img class="bface" src="img/twarz-kuba-basen.jpg" alt="" width="56" height="56">Zobacz wolne terminy <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
+          <a class="btn btn-k" href="https://calendar.app.google/XdePtHMeZuQZpZiy5" target="_blank" rel="noopener"><img class="bface" src="img/twarz-kuba-basen.jpg" alt="" width="56" height="56">Terminy Kuby <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
+          <a class="btn btn-i" href="https://calendar.app.google/LEUizwAQN2vpZLUg6" target="_blank" rel="noopener"><img class="bface" src="img/twarz-iza.jpg" alt="" width="56" height="56">Terminy Izy <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
           <a class="btn btn-line" href="#cennik">Cennik</a>
         </div>
         <p class="trust">Lekcje 1:1 · Instruktor z doświadczeniem zawodniczym · Technika tłumaczona prostymi słowami</p>
@@ -899,7 +900,7 @@ footer a:hover{color:var(--deep-fg)}
       <div class="sec-head">
         <p class="label">Cennik</p>
         <h2 class="cond">Ile to kosztuje</h2>
-        <p>Ta sama cena u Kuby Strządały. Płacisz za lekcję z instruktorem, bilet wstępu na basen kupujesz osobno w kasie pływalni.</p>
+        <p>Ta sama cena u Kuby Strządały i Izabeli Kusak. Płacisz za lekcję z instruktorem, bilet wstępu na basen kupujesz osobno w kasie pływalni.</p>
       </div>
       <div class="pricing">
         <div class="table">
@@ -948,7 +949,7 @@ footer a:hover{color:var(--deep-fg)}
         <div class="list">
           <details>
             <summary>Nie umiem pływać wcale. Mogę zacząć?<span class="ic" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="1.6" fill="none"/></svg></span></summary>
-            <p>Tak. Dorosłych od zera prowadzi Kuba Strządała: zaczynacie od oswojenia z wodą i podstaw, w tempie, które Ci odpowiada.</p>
+            <p>Tak. Dorosłych od zera prowadzi Kuba Strządała, a w dni powszednie także Izabela Kusak: zaczynacie od oswojenia z wodą i podstaw, w tempie, które Ci odpowiada.</p>
           </details>
           <details>
             <summary>Boję się wody. Czy to zajęcia dla mnie?<span class="ic" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="1.6" fill="none"/></svg></span></summary>
@@ -976,7 +977,7 @@ footer a:hover{color:var(--deep-fg)}
           </details>
           <details>
             <summary>Kuba Strządała i Jakub Nachyła to ta sama osoba?<span class="ic" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="1.6" fill="none"/></svg></span></summary>
-            <p>Nie, to dwie różne osoby. Dzieci od 6 lat i dorosłych, którzy dopiero zaczynają, uczy Kuba Strządała. Jakub Nachyła prowadzi dorosłych, którzy już przepłyną basen, triathlonistów i przygotowanie do testów do służb, a dzieci przygotowuje do zawodów. Od grudnia dzieci od 6 lat i dorosłych uczy też Izabela Kusak, w dni powszednie. Cena i zasady są u wszystkich takie same.</p>
+            <p>Nie, to dwie różne osoby. Dzieci od 6 lat i dorosłych, którzy dopiero zaczynają, uczy Kuba Strządała, a w dni powszednie także Izabela Kusak. Jakub Nachyła prowadzi dorosłych, którzy już przepłyną basen, triathlonistów i przygotowanie do testów do służb, a dzieci przygotowuje do zawodów. Cena i zasady są u wszystkich takie same.</p>
           </details>
           <details>
             <summary>Żaden termin u Kuby nie pasuje. Co wtedy?<span class="ic" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="1.6" fill="none"/></svg></span></summary>
@@ -995,9 +996,10 @@ footer a:hover{color:var(--deep-fg)}
     <div class="one">
       <p class="label">Rezerwacja</p>
       <h2 class="cond">Zarezerwuj pierwszą lekcję</h2>
-      <p class="lead">Wybierz wolną godzinę w kalendarzu Kuby Strządały. Na start polecamy 45 minut. Masz pytania przed zapisem? Zadzwoń lub napisz SMS do Kuby.</p>
+      <p class="lead">Wybierz wolną godzinę w kalendarzu Kuby Strządały albo, w dni powszednie, Izabeli Kusak. Na start polecamy 45 minut. Masz pytania przed zapisem? Zadzwoń lub napisz SMS do Kuby.</p>
       <div class="cta">
-        <a class="btn btn-k" href="https://calendar.app.google/XdePtHMeZuQZpZiy5" target="_blank" rel="noopener"><img class="bface" src="img/twarz-kuba-basen.jpg" alt="" width="56" height="56">Wybierz termin <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
+        <a class="btn btn-k" href="https://calendar.app.google/XdePtHMeZuQZpZiy5" target="_blank" rel="noopener"><img class="bface" src="img/twarz-kuba-basen.jpg" alt="" width="56" height="56">Terminy Kuby <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
+        <a class="btn btn-i" href="https://calendar.app.google/LEUizwAQN2vpZLUg6" target="_blank" rel="noopener"><img class="bface" src="img/twarz-iza.jpg" alt="" width="56" height="56">Terminy Izy <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
         <a class="btn btn-line" href="tel:+48602467372">Zadzwoń do Kuby: 602 467 372</a>
       </div>
       <p class="alt">Nie pasuje żaden termin? Zobacz <a href="https://calendar.app.google/LEUizwAQN2vpZLUg6" target="_blank" rel="noopener">terminy Izabeli Kusak</a> (dni powszednie) albo <a href="https://calendar.app.google/oh15gMd5uZZ4uTGr5" target="_blank" rel="noopener">terminy Jakuba Nachyły</a>.</p>
