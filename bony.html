@@ -1104,7 +1104,7 @@ html.rv-on .vc.rv.in:nth-child(odd){transform:rotate(-.5deg)}html.rv-on .vc.rv.i
 </script>
 <script>
 /* Linki płatności Stripe: wpisz adresy z zakładki „Linki” w arkuszu bonów. Puste = przycisk ukryty. */
-var BONY_LINKI={P60:"",P45:"",D60:"",L60:"",L45:""};
+var BONY_LINKI={P60:"https://buy.stripe.com/bJeaEZ6I86U9eq28YB5gc00",P45:"https://buy.stripe.com/dRm00l7McdixchUgr35gc01",D60:"https://buy.stripe.com/aFa9AVd6w6U94PseiV5gc02",L60:"https://buy.stripe.com/14AdRb7Mc4M1eq2caN5gc03",L45:"https://buy.stripe.com/8x24gB7Mc2DT81E1w95gc04"};
 (function(){
   [].forEach.call(document.querySelectorAll("[data-buy]"),function(a){var u=BONY_LINKI[a.getAttribute("data-buy")];if(u){a.href=u;a.hidden=false;a.rel="noopener";}});
   var box=document.querySelector(".snow"); if(!box||(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
