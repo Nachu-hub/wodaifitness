@@ -47,7 +47,11 @@
     return h+'</div>';
   }
 
-  function html(id){
+  /* Strona może podać własne pory: <div data-grupa data-pory="a|b" data-pory-label="..."> */
+  function html(id,box){
+    var po=(box.getAttribute("data-pory")||"").split("|").filter(Boolean);
+    if(!po.length) po=["rano","po południu","sobota"];
+    var pl=box.getAttribute("data-pory-label")||"Wolne pory (zaznacz wszystkie pasujące)";
     return ''+
     '<form novalidate>'+
       '<h3>Zapisz się na listę chętnych</h3>'+
@@ -58,7 +62,7 @@
       '</div>'+
       '<div class="wf-f"><label class="wf-l" for="'+id+'-tel">Telefon do kontaktu</label><input type="tel" id="'+id+'-tel" name="telefon" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="np. 600 100 200"><span class="wf-err"></span></div>'+
       '<fieldset data-f="kraul"><legend>Czy pływa kraulem?</legend>'+chips("kraul","radio",["tak","uczy się","nie"])+'<span class="wf-err"></span></fieldset>'+
-      '<fieldset data-f="pory"><legend>Wolne pory (zaznacz wszystkie pasujące)</legend>'+chips("pory","checkbox",["rano","po południu","sobota"])+'<span class="wf-err"></span></fieldset>'+
+      '<fieldset data-f="pory"><legend>'+pl+'</legend>'+chips("pory","checkbox",po)+'<span class="wf-err"></span></fieldset>'+
       '<div class="wf-hp" aria-hidden="true"><label>Nie wypełniaj tego pola<input type="text" name="strona_www" tabindex="-1" autocomplete="off"></label></div>'+
       '<div class="wf-f" data-f="zgoda"><label class="wf-zg"><input type="checkbox" name="zgoda" value="tak"><span>'+ZGODA+' <a href="polityka-prywatnosci.html">Polityka prywatności</a>.</span></label><span class="wf-err"></span></div>'+
       '<button type="submit" class="btn btn-navy">Wyślij zgłoszenie</button>'+
@@ -123,7 +127,7 @@
 
   function init(box,n){
     var id="wfg"+n;
-    box.className="wf-grupa"; box.innerHTML=html(id);
+    box.className="wf-grupa"; box.innerHTML=html(id,box);
     var f=box.querySelector("form"), msg=f.querySelector(".wf-msg"), btn=f.querySelector("button");
 
     /* błędy znikają po poprawieniu */
