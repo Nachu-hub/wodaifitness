@@ -64,7 +64,7 @@
       '</div>'+
       '<div class="wf-f"><label class="wf-l" for="'+id+'-tel">Telefon do kontaktu</label><input type="tel" id="'+id+'-tel" name="telefon" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="np. 600 100 200"><span class="wf-err"></span></div>'+
       '<fieldset data-f="kraul"><legend>Czy pływa kraulem?</legend>'+chips("kraul","radio",["tak","uczy się","nie"])+'<span class="wf-err"></span></fieldset>'+
-      '<fieldset data-f="pory"><legend>Który termin pasuje? (zaznacz wszystkie pasujące)</legend>'+chips("pory","checkbox",["środa 20:00–21:00","sobota 13:30–15:00","inny termin"])+'<span class="wf-err"></span></fieldset>'+
+      '<fieldset data-f="pory"><legend>Który termin pasuje? (zaznacz wszystkie pasujące)</legend>'+chips("pory","checkbox",["środa 20:00–21:00","piątek 20:00–21:00","sobota 13:30–15:00"])+'<span class="wf-err"></span></fieldset>'+
       '<div class="wf-hp" aria-hidden="true"><label>Nie wypełniaj tego pola<input type="text" name="strona_www" tabindex="-1" autocomplete="off"></label></div>'+
       '<div class="wf-f" data-f="zgoda"><label class="wf-zg"><input type="checkbox" name="zgoda" value="tak"><span>'+ZGODA+' <a href="polityka-prywatnosci.html">Polityka prywatności</a>.</span></label><span class="wf-err"></span></div>'+
       '<button type="submit" class="btn btn-navy">Wyślij zgłoszenie</button>'+
