@@ -119,11 +119,17 @@ picture{display:contents}picture>source{display:none}
 
 /* ---------- nowość: grupy ---------- */
 .new-wrap{margin:0}
-.new-pill{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:5px 16px 5px 5px;border-radius:999px;border:1.5px solid var(--deep-line);background:var(--deep-card);color:var(--deep-fg);text-decoration:none;font-weight:600;font-size:.9rem;line-height:1.25;max-width:100%;transition:border-color .2s ease}
+.new-pill{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:5px 5px 5px 5px;border-radius:999px;border:1.5px solid var(--deep-line);background:var(--deep-card);color:var(--deep-fg);text-decoration:none;font-weight:600;font-size:.9rem;line-height:1.25;max-width:100%;transition:border-color .2s ease}
 .new-pill:hover{border-color:var(--accent)}
 .new-pill:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:999px}
-.new-pill svg{flex:none;width:15px;height:15px;color:var(--accent);transition:transform .2s ease}
-.new-pill:hover svg{transform:translateY(2px)}
+.g-ic{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:999px;background:var(--accent);color:var(--on-accent);transition:transform .25s cubic-bezier(.2,.7,.2,1)}
+.g-ic svg{width:16px;height:16px;transition:transform .25s cubic-bezier(.2,.7,.2,1)}
+.new-pill .new-txt{margin-right:2px}
+.new-pill:hover .g-ic svg,.new-pill:focus-visible .g-ic svg,.g-cta .btn:hover .g-ic svg,.g-cta .btn:focus-visible .g-ic svg{transform:translateY(2px)}
+.btn .g-ic svg{width:16px;height:16px}
+.g-cta .btn{padding:11px 11px 11px 26px}
+.g-cta .btn:hover .g-ic svg{transform:translateY(2px)}
+.btn-navy .g-ic{background:var(--accent);color:var(--on-accent)}
 .new-tag{display:inline-block;padding:6px 11px;border-radius:999px;background:var(--accent);color:var(--on-accent);font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;line-height:1.2;white-space:nowrap}
 .hero .wave.bottom{color:var(--bg-2)}
 .grupy{background:var(--bg-2)}
@@ -161,7 +167,7 @@ picture{display:contents}picture>source{display:none}
   .g-cta .btn{width:100%}
   .g-cta{flex-direction:column;align-items:stretch;text-align:center}
 }
-@media (prefers-reduced-motion: reduce){.new-pill,.new-pill svg{transition:none}.new-pill:hover svg{transform:none}}
+@media (prefers-reduced-motion: reduce){.new-pill,.g-ic,.g-ic svg{transition:none}.new-pill:hover .g-ic svg,.g-cta .btn:hover .g-ic svg{transform:none!important}}
 </style>
 <style>
 :root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -799,7 +805,7 @@ footer a:hover{color:var(--deep-fg)}
     <canvas data-water="hero" aria-hidden="true"></canvas>
     <div class="wrap">
       <div class="hero-copy">
-      <p class="new-wrap"><a class="new-pill" href="#grupy" data-ev="grupy-hero"><span class="new-tag">Nowość</span><span class="new-txt">Grupy pływackie · zbieramy chętnych</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+      <p class="new-wrap"><a class="new-pill" href="#grupy" data-ev="grupy-hero"><span class="new-tag">Nowość</span><span class="new-txt">Grupy pływackie · zbieramy chętnych</span><span class="g-ic" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4.5 6.5 8 10l3.5-3.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></p>
       <p class="label"><a class="where" href="#gdzie">Kryta Pływalnia Goczuś · Goczałkowice-Zdrój · ok. 6 km od Pszczyny</a></p>
       <h1 class="cond">Lekcje pływania dla dzieci, dorosłych i <em>triathlonistów</em></h1>
       <p class="lede">Zajęcia indywidualne, jeden na jeden. <b>Dzieci na każdym poziomie i dorośli od zera: Kuba Strządała.</b> <b>Dorośli, którzy już pływają, triathlon i testy do służb: Jakub Nachyła.</b> <b>Dzieci od 6 lat i dorośli w dni powszednie: Izabela Kusak.</b></p>
@@ -841,7 +847,7 @@ footer a:hover{color:var(--deep-fg)}
         </article>
       </div>
       <div class="g-cta">
-        <a class="btn btn-navy" href="#grupa-zapis" data-ev="grupy-przycisk">Zgłoś się do grupy<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="btn btn-navy" href="#grupa-zapis" data-ev="grupy-przycisk">Zgłoś się do grupy<span class="g-ic" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4.5 6.5 8 10l3.5-3.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
         <p>Zgłoszenie nie zobowiązuje.</p>
       </div>
       <div class="g-panel">
