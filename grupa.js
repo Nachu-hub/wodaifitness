@@ -8,7 +8,7 @@
   /* Adres webhooka z Make. Wklej go zamiast [WEBHOOK_URL] (zostaw cudzysłowy). */
   var WEBHOOK_URL="https://hook.eu1.make.com/w21o8v75d53dg526dfsrkunfyr3mal9f";
 
-  var OK_MSG="Mamy Twoje zgłoszenie, odezwiemy się, gdy zbierze się grupa.";
+  var OK_MSG="Mamy Twoje zgłoszenie. Oddzwonimy i potwierdzimy miejsce w grupie.";
   var ZGODA="Zgadzam się na kontakt telefoniczny lub SMS w sprawie zajęć w grupie. Jeśli zgłaszam dziecko, jestem jego rodzicem lub opiekunem.";
 
   var CSS=
@@ -50,7 +50,7 @@
   function html(id){
     return ''+
     '<form novalidate>'+
-      '<h3>Zapisz się na listę chętnych</h3>'+
+      '<h3>Zapisz się do grupy</h3>'+
       '<fieldset data-f="kto"><legend>Kto będzie pływał?</legend>'+chips("kto","radio",["dziecko","dorosły"])+'<span class="wf-err"></span></fieldset>'+
       '<div class="wf-row">'+
         '<div class="wf-f"><label class="wf-l" for="'+id+'-imie">Imię</label><input type="text" id="'+id+'-imie" name="imie" autocomplete="off" maxlength="40"><span class="wf-err"></span></div>'+
@@ -58,7 +58,7 @@
       '</div>'+
       '<div class="wf-f"><label class="wf-l" for="'+id+'-tel">Telefon do kontaktu</label><input type="tel" id="'+id+'-tel" name="telefon" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="np. 600 100 200"><span class="wf-err"></span></div>'+
       '<fieldset data-f="kraul"><legend>Czy pływa kraulem?</legend>'+chips("kraul","radio",["tak","uczy się","nie"])+'<span class="wf-err"></span></fieldset>'+
-      '<fieldset data-f="pory"><legend>Wolne pory (zaznacz wszystkie pasujące)</legend>'+chips("pory","checkbox",["rano","po południu","sobota"])+'<span class="wf-err"></span></fieldset>'+
+      '<fieldset data-f="pory"><legend>Który termin pasuje? (zaznacz wszystkie pasujące)</legend>'+chips("pory","checkbox",["środa 20:00–21:00","sobota 13:30–15:00","inny termin"])+'<span class="wf-err"></span></fieldset>'+
       '<div class="wf-hp" aria-hidden="true"><label>Nie wypełniaj tego pola<input type="text" name="strona_www" tabindex="-1" autocomplete="off"></label></div>'+
       '<div class="wf-f" data-f="zgoda"><label class="wf-zg"><input type="checkbox" name="zgoda" value="tak"><span>'+ZGODA+' <a href="polityka-prywatnosci.html">Polityka prywatności</a>.</span></label><span class="wf-err"></span></div>'+
       '<button type="submit" class="btn btn-navy">Wyślij zgłoszenie</button>'+
@@ -99,7 +99,7 @@
     var tl=f.elements.telefon;
     mark(tl, phone(tl.value)?"":"Sprawdź numer. Potrzebujemy 9 cyfr, np. 600 100 200.");
     mark(f.querySelector('[data-f="kraul"]'), val(f,"kraul")?"":"Zaznacz jedną odpowiedź.");
-    mark(f.querySelector('[data-f="pory"]'), vals(f,"pory").length?"":"Zaznacz co najmniej jedną porę.");
+    mark(f.querySelector('[data-f="pory"]'), vals(f,"pory").length?"":"Zaznacz co najmniej jeden termin.");
     mark(f.querySelector('[data-f="zgoda"]'), f.elements.zgoda.checked?"":"Bez zgody nie możemy oddzwonić.");
     if(first){ var t=first.tagName==="INPUT"?first:first.querySelector("input"); try{ t.focus(); }catch(e){} }
     return ok;
