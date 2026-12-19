@@ -55,7 +55,7 @@
    "name": "Czy prowadzicie zajęcia w grupach?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Dużych grup nie prowadzimy, stawiamy na lekcje 1:1 (dla rodzeństwa jest też lekcja w dwójkę). Myślimy natomiast o zajęciach w małych grupach dla dzieci, które swobodnie pływają kraulem: technika, nawroty, starty i wytrzymałość. Chcesz być na liście? Wypełnij formularz poniżej. Wolisz SMS? Wyślij na 691 325 011 hasło GRUPA, imię i wiek dziecka. Odezwiemy się, gdy zbierze się grupa."
+    "text": "Nowość: zbieramy chętnych do dwóch małych grup na basenie Goczuś. Dorośli, którzy już pływają (technika i kraul): środy lub piątki 20:00–21:00, do 10 osób na torze. Dzieci, które swobodnie pływają kraulem (technika, nawroty, starty, wytrzymałość): soboty 13:30–15:00. Grupa ruszy, gdy zbierze się komplet. Wtedy oddzwonimy z ceną i datą startu. Zgłoszenie nie zobowiązuje. Zgłoś się formularzem w sekcji „Grupy pływackie” albo wyślij SMS na 691 325 011: hasło GRUPA, imię i wiek. Lekcje 1:1 zostają bez zmian."
    }
   },
   {
@@ -116,6 +116,61 @@
 @font-face{font-family:"Instrument Sans";font-style:normal;font-display:swap;font-weight:400 700;font-stretch:75% 100%;src:url(fonts/instrument-sans-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:"Instrument Sans";font-style:normal;font-display:swap;font-weight:400 700;font-stretch:75% 100%;src:url(fonts/instrument-sans-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 picture{display:contents}picture>source{display:none}
+
+/* ---------- nowość: grupy ---------- */
+.new-wrap{margin:0}
+.new-pill{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:5px 5px 5px 5px;border-radius:999px;border:1.5px solid var(--deep-line);background:var(--deep-card);color:var(--deep-fg);text-decoration:none;font-weight:600;font-size:.9rem;line-height:1.25;max-width:100%;transition:border-color .2s ease}
+.new-pill:hover{border-color:var(--accent)}
+.new-pill:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:999px}
+.g-ic{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:999px;background:var(--accent);color:var(--on-accent);transition:transform .25s cubic-bezier(.2,.7,.2,1)}
+.g-ic svg{width:16px;height:16px;transition:transform .25s cubic-bezier(.2,.7,.2,1)}
+.new-pill .new-txt{margin-right:2px}
+.new-pill:hover .g-ic svg,.new-pill:focus-visible .g-ic svg,.g-cta .btn:hover .g-ic svg,.g-cta .btn:focus-visible .g-ic svg{transform:translateY(2px)}
+.btn .g-ic svg{width:16px;height:16px}
+.g-cta .btn{padding:11px 11px 11px 26px}
+.g-cta .btn:hover .g-ic svg{transform:translateY(2px)}
+.btn-navy .g-ic{background:var(--accent);color:var(--on-accent)}
+.new-tag{display:inline-block;padding:6px 11px;border-radius:999px;background:var(--accent);color:var(--on-accent);font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;line-height:1.2;white-space:nowrap}
+.hero .wave.bottom{color:var(--bg-2)}
+.grupy{background:var(--bg-2)}
+.grupy .sec-head .label{display:flex;align-items:center;gap:10px;color:var(--fg)}
+.g-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.g-card{--c:var(--brand-blue);display:flex;flex-direction:column;gap:14px;padding:28px 28px 30px;background:var(--bg);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:8px;min-width:0}
+.g-dz{--c:var(--accent)}
+.g-card p{margin:0}
+.g-who{font-weight:600;font-size:1rem;line-height:1.35}
+.g-slots{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
+.g-slots li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 14px 14px 20px;border-radius:8px;background:color-mix(in srgb,var(--c) 9%,var(--bg));border:1px solid color-mix(in srgb,var(--c) 40%,transparent)}
+.g-day{font-size:clamp(2.1rem,5vw,2.8rem);line-height:.9;color:var(--fg)}
+.g-time{display:inline-flex;align-items:center;gap:8px;padding:9px 16px 9px 12px;border-radius:999px;background:var(--brand-navy);color:#fff;font-family:var(--display);font-stretch:75%;font-variation-settings:"wdth" 75;font-weight:800;font-size:clamp(1.1rem,2.4vw,1.35rem);line-height:1;white-space:nowrap}
+.g-time svg{width:17px;height:17px;flex:none;color:var(--accent)}
+.g-pick{font-size:.88rem;color:var(--muted)}
+@media (max-width:380px){.g-slots li{padding-left:14px}.g-time{padding-inline:10px 12px}}
+.g-what{color:var(--muted);line-height:1.5}
+.g-cta{margin-top:32px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
+.g-cta p{margin:0;color:var(--muted);font-size:.95rem}
+.g-cta .btn{min-height:52px}
+.g-panel{margin-top:48px;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);background:var(--bg);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.g-how{padding:36px 32px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:20px}
+.g-how h3{font-size:clamp(1.7rem,3vw,2.2rem);line-height:.95;margin:0}
+.g-how ol{list-style:none;margin:0;padding:0;counter-reset:g;display:flex;flex-direction:column;gap:16px}
+.g-how li{counter-increment:g;display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:start;color:var(--muted);line-height:1.45}
+.g-how li::before{content:counter(g);display:grid;place-items:center;width:32px;height:32px;border-radius:999px;background:var(--brand-navy);color:#fff;font-family:var(--display);font-weight:800;font-size:.95rem}
+.g-how li b{display:block;color:var(--fg);font-weight:600}
+.g-sms{margin:auto 0 0;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:.95rem}
+.g-sms a{color:var(--link);font-weight:600}
+.g-form{padding:36px 36px 32px;scroll-margin-top:84px;min-width:0}
+.g-form:focus{outline:none}
+@media (max-width:900px){
+  .g-cards{grid-template-columns:minmax(0,1fr);gap:16px}
+  .g-panel{grid-template-columns:minmax(0,1fr);margin-top:36px}
+  .g-how{border-right:0;border-bottom:1px solid var(--line);padding:28px 22px}
+  .g-form{padding:28px 22px}
+  .g-card{padding:24px 22px 26px}
+  .g-cta .btn{width:100%}
+  .g-cta{flex-direction:column;align-items:stretch;text-align:center}
+}
+@media (prefers-reduced-motion: reduce){.new-pill,.g-ic,.g-ic svg{transition:none}.new-pill:hover .g-ic svg,.g-cta .btn:hover .g-ic svg{transform:none!important}}
 </style>
 <style>
 :root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -753,6 +808,7 @@ footer a:hover{color:var(--deep-fg)}
     <canvas data-water="hero" aria-hidden="true"></canvas>
     <div class="wrap">
       <div class="hero-copy">
+      <p class="new-wrap"><a class="new-pill" href="#grupy" data-ev="grupy-hero"><span class="new-tag">Nowość</span><span class="new-txt">Grupy pływackie · zbieramy chętnych</span><span class="g-ic" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4.5 6.5 8 10l3.5-3.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></p>
       <p class="label"><a class="where" href="#gdzie">Kryta Pływalnia Goczuś · Goczałkowice-Zdrój · ok. 6 km od Pszczyny</a></p>
       <h1 class="cond">Lekcje pływania dla dzieci, dorosłych i <em>triathlonistów</em></h1>
       <p class="lede">Zajęcia indywidualne, jeden na jeden. <b>Dzieci na każdym poziomie i dorośli od zera: Kuba Strządała.</b> <b>Dorośli, którzy już pływają, triathlon i testy do służb: Jakub Nachyła.</b> <b>Dzieci od 6 lat i dorośli w dni powszednie: Izabela Kusak.</b></p>
@@ -772,6 +828,45 @@ footer a:hover{color:var(--deep-fg)}
       <figure class="hero-photo"><picture><source srcset="img/hero-podwodne.webp" type="image/webp"><img src="img/hero-podwodne.jpg" alt="Jakub Nachyła płynie kraulem pod wodą wzdłuż toru basenu" width="800" height="1000" fetchpriority="high"></picture><video class="hero-video" data-mp4="img/hero-plywanie.mp4" data-webm="img/hero-plywanie.webm" muted loop playsinline disablepictureinpicture preload="none" aria-hidden="true" tabindex="-1"></video></figure>
     </div>
     <div class="wave bottom" aria-hidden="true"><svg viewBox="0 0 1440 46" preserveAspectRatio="none"><path d="M0 26C160 6 320 4 480 16s320 30 480 24 320-30 480-26V46H0z" fill="currentColor"/></svg></div>
+  </section>
+
+  <section class="sec grupy" id="grupy" aria-labelledby="grupy-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="label"><span class="new-tag">Nowość</span> zbieramy chętnych</p>
+        <h2 class="cond" id="grupy-h">Grupy pływackie</h2>
+        <p>Obok lekcji 1:1 otwieramy dwie grupy na basenie Goczuś. Grupa ruszy, gdy zbierze się komplet. Lekcje 1:1 zostają bez zmian.</p>
+      </div>
+      <div class="g-cards">
+        <article class="g-card g-dor">
+          <p class="g-who">Dorośli, którzy już pływają</p>
+          <ul class="g-slots" aria-label="Terminy do wyboru"><li><span class="g-day cond">Środa</span><span class="g-time num"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 4.8V8l2.2 1.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>20:00–21:00</span></li><li><span class="g-day cond">Piątek</span><span class="g-time num"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 4.8V8l2.2 1.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>20:00–21:00</span></li></ul>
+          <p class="g-pick">W zgłoszeniu zaznaczasz, który dzień pasuje.</p>
+          <p class="g-what">Technika i kraul. Do 10 osób na torze.</p>
+        </article>
+        <article class="g-card g-dz">
+          <p class="g-who">Dzieci, które swobodnie pływają kraulem</p>
+          <ul class="g-slots" aria-label="Termin"><li><span class="g-day cond">Sobota</span><span class="g-time num"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 4.8V8l2.2 1.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>13:30–15:00</span></li></ul>
+          <p class="g-what">Technika, nawroty, starty i wytrzymałość.</p>
+        </article>
+      </div>
+      <div class="g-cta">
+        <a class="btn btn-navy" href="#grupa-zapis" data-ev="grupy-przycisk">Zgłoś się do grupy<span class="g-ic" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4.5 6.5 8 10l3.5-3.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+        <p>Zgłoszenie nie zobowiązuje.</p>
+      </div>
+      <div class="g-panel">
+        <div class="g-how">
+          <h3 class="cond">Jak to działa</h3>
+          <ol>
+            <li><span><b>Zostawiasz zgłoszenie.</b> Formularz albo SMS.</span></li>
+            <li><span><b>Zbieramy komplet.</b> Grupa rusza, gdy są chętni.</span></li>
+            <li><span><b>Oddzwaniamy.</b> Z ceną i datą startu. Wtedy decydujesz.</span></li>
+          </ol>
+          <p class="g-sms">Wolisz SMS? Wyślij na <a href="tel:+48691325011">691&nbsp;325&nbsp;011</a> hasło GRUPA, imię i wiek.</p>
+        </div>
+        <div id="grupa-zapis" class="g-form" tabindex="-1"><div data-grupa="sekcja"></div></div>
+      </div>
+    </div>
   </section>
 
   <section class="sec" id="zajecia">
@@ -1107,8 +1202,7 @@ footer a:hover{color:var(--deep-fg)}
           </details>
           <details>
             <summary>Czy prowadzicie zajęcia w grupach?<span class="ic" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="1.6" fill="none"/></svg></span></summary>
-            <p>Dużych grup nie prowadzimy, stawiamy na lekcje 1:1 (dla rodzeństwa jest też lekcja w dwójkę). Myślimy natomiast o zajęciach w małych grupach dla dzieci, które swobodnie pływają kraulem: technika, nawroty, starty i wytrzymałość. Chcesz być na liście? Wypełnij formularz poniżej. Wolisz SMS? Wyślij na <a href="tel:+48691325011">691 325 011</a> hasło GRUPA, imię i wiek dziecka. Odezwiemy się, gdy zbierze się grupa.</p>
-            <div data-grupa></div>
+            <p>Nowość: zbieramy chętnych do dwóch małych grup na basenie Goczuś. Dorośli, którzy już pływają (technika i kraul): środy lub piątki 20:00–21:00, do 10 osób na torze. Dzieci, które swobodnie pływają kraulem (technika, nawroty, starty, wytrzymałość): soboty 13:30–15:00. Grupa ruszy, gdy zbierze się komplet. Wtedy oddzwonimy z ceną i datą startu. Zgłoszenie nie zobowiązuje. Zgłoś się <a href="#grupa-zapis">formularzem w sekcji „Grupy pływackie”</a> albo wyślij SMS na <a href="tel:+48691325011">691 325 011</a>: hasło GRUPA, imię i wiek. Lekcje 1:1 zostają bez zmian.</p>
           </details>
           <details>
             <summary>Ile trwa lekcja?<span class="ic" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="1.6" fill="none"/></svg></span></summary>
@@ -1363,7 +1457,9 @@ footer a:hover{color:var(--deep-fg)}
 (function(){
   var bar=document.getElementById("mbar"), target=document.getElementById("rezerwacja");
   if(!bar||!target||!("IntersectionObserver" in window)) return;
-  new IntersectionObserver(function(es){ es.forEach(function(e){ bar.classList.toggle("hide", e.isIntersecting); }); },{threshold:0.15}).observe(target);
+  /* pasek znika przy kalendarzach i przy formularzu grup (nie zasłania pól) */
+  var seen={}, io=new IntersectionObserver(function(es){ es.forEach(function(e){ seen[e.target.id]=e.isIntersecting; }); var h=false; for(var k in seen) if(seen[k]) h=true; bar.classList.toggle("hide", h); },{threshold:0.15});
+  io.observe(target); var g=document.getElementById("grupa-zapis"); if(g) io.observe(g);
 })();
 </script>
 <script>

@@ -8,7 +8,7 @@
   /* Adres webhooka z Make. Wklej go zamiast [WEBHOOK_URL] (zostaw cudzysłowy). */
   var WEBHOOK_URL="https://hook.eu1.make.com/w21o8v75d53dg526dfsrkunfyr3mal9f";
 
-  var OK_MSG="Mamy Twoje zgłoszenie, odezwiemy się, gdy zbierze się grupa.";
+  var OK_MSG="Mamy Twoje zgłoszenie. Oddzwonimy, gdy zbierze się grupa, z ceną i datą startu.";
   var ZGODA="Zgadzam się na kontakt telefoniczny lub SMS w sprawie zajęć w grupie. Jeśli zgłaszam dziecko, jestem jego rodzicem lub opiekunem.";
 
   var CSS=
@@ -37,7 +37,13 @@
   ".wf-grupa .btn[disabled]{opacity:.6;cursor:wait}"+
   ".wf-grupa .wf-msg{margin:12px 0 0;font-weight:600}"+
   ".wf-grupa .wf-msg.ok{color:var(--ok)}.wf-grupa .wf-msg.no{color:var(--no)}"+
-  ".wf-grupa .wf-done{padding:6px 0;font-weight:600;color:var(--ok);font-size:1.02rem}";
+  ".wf-grupa .wf-done{padding:6px 0;font-weight:600;color:var(--ok);font-size:1.02rem}"+
+  /* wersja w sekcji „Grupy pływackie”: formularz jest częścią panelu, bez własnej ramki */
+  ".wf-grupa.wf-sek{margin:0;padding:0;border:0;border-radius:0;background:none}"+
+  ".wf-grupa.wf-sek h3{font-family:var(--display);font-stretch:68%;font-variation-settings:\"wdth\" 68;font-weight:800;text-transform:uppercase;font-size:clamp(1.7rem,3vw,2.2rem);line-height:.95;margin:0 0 22px}"+
+  ".wf-grupa.wf-sek .btn{min-height:52px}"+
+  ".wf-grupa.wf-sek .wf-done{padding:18px 20px;border-radius:8px;background:var(--ok-bg);font-size:1.1rem;line-height:1.45}"+
+  ".wf-grupa.wf-sek .wf-done:focus{outline:3px solid var(--accent);outline-offset:2px}";
 
   function chips(name,type,opts){
     var h='<div class="wf-ch">';
@@ -50,7 +56,7 @@
   function html(id){
     return ''+
     '<form novalidate>'+
-      '<h3>Zapisz się na listę chętnych</h3>'+
+      '<h3>Zgłoś się do grupy</h3>'+
       '<fieldset data-f="kto"><legend>Kto będzie pływał?</legend>'+chips("kto","radio",["dziecko","dorosły"])+'<span class="wf-err"></span></fieldset>'+
       '<div class="wf-row">'+
         '<div class="wf-f"><label class="wf-l" for="'+id+'-imie">Imię</label><input type="text" id="'+id+'-imie" name="imie" autocomplete="off" maxlength="40"><span class="wf-err"></span></div>'+
@@ -58,7 +64,7 @@
       '</div>'+
       '<div class="wf-f"><label class="wf-l" for="'+id+'-tel">Telefon do kontaktu</label><input type="tel" id="'+id+'-tel" name="telefon" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="np. 600 100 200"><span class="wf-err"></span></div>'+
       '<fieldset data-f="kraul"><legend>Czy pływa kraulem?</legend>'+chips("kraul","radio",["tak","uczy się","nie"])+'<span class="wf-err"></span></fieldset>'+
-      '<fieldset data-f="pory"><legend>Wolne pory (zaznacz wszystkie pasujące)</legend>'+chips("pory","checkbox",["rano","po południu","sobota"])+'<span class="wf-err"></span></fieldset>'+
+      '<fieldset data-f="pory"><legend>Który termin pasuje? (zaznacz wszystkie pasujące)</legend>'+chips("pory","checkbox",["środa 20:00–21:00","piątek 20:00–21:00","sobota 13:30–15:00"])+'<span class="wf-err"></span></fieldset>'+
       '<div class="wf-hp" aria-hidden="true"><label>Nie wypełniaj tego pola<input type="text" name="strona_www" tabindex="-1" autocomplete="off"></label></div>'+
       '<div class="wf-f" data-f="zgoda"><label class="wf-zg"><input type="checkbox" name="zgoda" value="tak"><span>'+ZGODA+' <a href="polityka-prywatnosci.html">Polityka prywatności</a>.</span></label><span class="wf-err"></span></div>'+
       '<button type="submit" class="btn btn-navy">Wyślij zgłoszenie</button>'+
@@ -99,7 +105,7 @@
     var tl=f.elements.telefon;
     mark(tl, phone(tl.value)?"":"Sprawdź numer. Potrzebujemy 9 cyfr, np. 600 100 200.");
     mark(f.querySelector('[data-f="kraul"]'), val(f,"kraul")?"":"Zaznacz jedną odpowiedź.");
-    mark(f.querySelector('[data-f="pory"]'), vals(f,"pory").length?"":"Zaznacz co najmniej jedną porę.");
+    mark(f.querySelector('[data-f="pory"]'), vals(f,"pory").length?"":"Zaznacz co najmniej jeden termin.");
     mark(f.querySelector('[data-f="zgoda"]'), f.elements.zgoda.checked?"":"Bez zgody nie możemy oddzwonić.");
     if(first){ var t=first.tagName==="INPUT"?first:first.querySelector("input"); try{ t.focus(); }catch(e){} }
     return ok;
@@ -123,7 +129,8 @@
 
   function init(box,n){
     var id="wfg"+n;
-    box.className="wf-grupa"; box.innerHTML=html(id);
+    box.classList.add("wf-grupa"); if(box.getAttribute("data-grupa")==="sekcja") box.classList.add("wf-sek");
+    box.innerHTML=html(id);
     var f=box.querySelector("form"), msg=f.querySelector(".wf-msg"), btn=f.querySelector("button");
 
     /* błędy znikają po poprawieniu */
