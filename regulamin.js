@@ -40,7 +40,7 @@
       '<ul>'+
       '<li>Diagnostyka 280 zł za 2 spotkania: wszystkie próby z Twojego testu i plan przygotowań. Płatna jednorazowo. Potem abonament od 430 zł miesięcznie, od 2 spotkań.</li>'+
       '<li>Odwołanie co najmniej 24 h przed spotkaniem: spotkanie nie przepada. Później albo nieobecność: spotkanie jest wykorzystane. Odwołuje trener: umawiamy inny termin.</li>'+
-      '<li>Płatność przelewem lub BLIK-iem, bez gotówki. Jeśli w Twoim teście jest pływanie, bilet na basen kupujesz osobno.</li>'+
+      '<li>Płatność online przez Stripe albo gotówką na miejscu. Jeśli w Twoim teście jest pływanie, bilet na basen kupujesz osobno.</li>'+
       '<li>Przy zakupie na odległość masz 14 dni na odstąpienie od umowy (nie dotyczy spotkań z ustalonym terminem).</li>'+
       '</ul>':
       '<ul>'+
