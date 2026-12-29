@@ -131,7 +131,6 @@ picture{display:contents}picture>source{display:none}
 .g-cta .btn:hover .g-ic svg{transform:translateY(2px)}
 .btn-navy .g-ic{background:var(--accent);color:var(--on-accent)}
 .new-tag{display:inline-block;padding:6px 11px;border-radius:999px;background:var(--accent);color:var(--on-accent);font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;line-height:1.2;white-space:nowrap}
-.hero .wave.bottom{color:var(--bg-2)}
 .grupy{background:var(--bg-2)}
 .grupy .sec-head .label{display:flex;align-items:center;gap:10px;color:var(--fg)}
 .g-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
@@ -785,6 +784,48 @@ footer a:hover{color:var(--deep-fg)}
 .po-rules li{position:relative;padding-left:20px;font-size:.92rem;line-height:1.45;color:var(--deep-fg);opacity:.9}
 .po-rules li::before{content:"";position:absolute;left:2px;top:.55em;width:8px;height:8px;border-radius:50%;background:var(--accent)}
 .po-rules-h{font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--deep-muted);opacity:1;margin-bottom:-6px}
+
+/* ---------- pierwszy ekran: wybór od razu ---------- */
+.hq{display:flex;flex-direction:column;gap:14px}
+.hq-h{font-size:clamp(1.55rem,2.6vw,2rem);line-height:1}
+.hq-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.hq-t{--c:var(--accent);display:grid;grid-template-columns:44px minmax(0,1fr) 16px;align-items:center;gap:14px;min-height:64px;padding:10px 16px 10px 12px;border-radius:12px;border:1.5px solid var(--deep-line);border-left:5px solid var(--c);background:rgba(14,34,68,.82);color:var(--deep-fg);text-decoration:none;transition:border-color .2s ease,background-color .2s ease,transform .2s ease}
+.hq-k{--c:var(--kuba)}.hq-j{--c:var(--jakub)}.hq-i{--c:var(--iza)}
+.hq-t img{width:44px;height:44px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px var(--deep),0 0 0 4px var(--c)}
+.hq-t b{display:block;font-weight:700;font-size:1.02rem;line-height:1.2}
+.hq-t small{display:block;margin-top:3px;font-size:.84rem;line-height:1.3;color:var(--deep-muted)}
+.hq-t svg{width:16px;height:16px;color:var(--accent);transition:transform .2s ease}
+.hq-t:hover{border-color:var(--c);background:var(--deep-2);transform:translateY(-1px)}
+.hq-t:hover svg{transform:translateX(3px)}
+.hq-t:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:12px}
+.hq-i:last-child:nth-child(odd){grid-column:1 / -1}
+.picker-out{scroll-margin-top:10px}
+.hq-tel{font-size:.95rem;color:var(--deep-muted)}
+.hq-tel a{color:var(--deep-fg);font-weight:600;display:inline-block;padding:6px 0}
+.hero .hero-copy{gap:22px}
+.hero h1{font-size:clamp(2.7rem,5.2vw,4.7rem)}
+.podium-band .who{border:0;padding:0;background:none;white-space:normal;border-radius:0;color:var(--deep-muted);font-weight:400}
+.tmore{display:none}
+@media (max-width:640px){
+  .hero .wrap{padding-top:18px;gap:24px}
+  .hero .hero-copy{gap:16px}
+  .hero h1{font-size:clamp(2.2rem,10.4vw,2.9rem)}
+  .hero .lede{font-size:1.05rem}
+  .hero .label{font-size:.68rem;letter-spacing:.09em}
+  .new-pill{font-size:.84rem;min-height:40px;padding:3px}
+  .facts{padding-top:14px}
+  .hq{gap:10px}
+  .hq-grid{grid-template-columns:minmax(0,1fr);gap:8px}
+  .hq-t{min-height:58px;padding-block:7px}
+  .hq-t img{width:40px;height:40px}
+}
+@media (max-width:860px){
+  .js .tbio.short{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+  .tmore{display:inline-block;align-self:flex-start;margin-top:-6px;padding:8px 0;border:0;background:none;color:var(--deep-fg);font:inherit;font-weight:600;font-size:.95rem;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+  .tmore:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+}
+@media (max-width:900px){.js .g-panel:not(.open){display:none}}
+@media (prefers-reduced-motion: reduce){.hq-t,.hq-t svg{transition:none}.hq-t:hover,.hq-t:hover svg{transform:none}}
 </style>
 </head>
 <body>
@@ -811,17 +852,22 @@ footer a:hover{color:var(--deep-fg)}
       <p class="new-wrap"><a class="new-pill" href="#grupy" data-ev="grupy-hero"><span class="new-tag">Nowość</span><span class="new-txt">Grupy pływackie · zbieramy chętnych</span><span class="g-ic" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4.5 6.5 8 10l3.5-3.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></p>
       <p class="label"><a class="where" href="#gdzie">Kryta Pływalnia Goczuś · Goczałkowice-Zdrój · ok. 6 km od Pszczyny</a></p>
       <h1 class="cond">Lekcje pływania dla dzieci, dorosłych i <em>triathlonistów</em></h1>
-      <p class="lede">Zajęcia indywidualne, jeden na jeden. <b>Dzieci na każdym poziomie i dorośli od zera: Kuba Strządała.</b> <b>Dorośli, którzy już pływają, triathlon i testy do służb: Jakub Nachyła.</b> <b>Dzieci od 6 lat i dorośli w dni powszednie: Izabela Kusak.</b></p>
+      <p class="lede">Zajęcia indywidualne, jeden na jeden.</p>
       <div class="facts">
         <div><b><a href="#cennik">od 120 zł</a></b><span>lekcja 45 lub 60 min</span></div>
-        <div><b>5,0 ★</b><span>17 opinii w Google</span></div>
+        <div><b><a href="#opinie">5,0 ★</a></b><span>17 opinii w Google</span></div>
         <div><b>1:1</b><span>troje instruktorów</span></div>
       </div>
-      <div class="cta">
-        <a class="btn btn-accent" href="#dobierz">Kto będzie pływał?
-          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
-        </a>
-        <a class="btn btn-line" href="#cennik">Cennik</a>
+      <div class="hq" id="hero-wybor">
+        <p class="hq-h cond">Kto będzie pływał?</p>
+        <div class="hq-grid">
+          <a class="hq-t hq-k" href="#dobierz" data-pick="dziecko" data-ev="hero-dziecko"><img src="img/twarz-kuba-basen.jpg" alt="" width="56" height="56"><span><b>Dziecko</b><small>od 6 lat · uczy Kuba</small></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
+          <a class="hq-t hq-k" href="#dobierz" data-pick="zero" data-ev="hero-zero"><img src="img/twarz-kuba-basen.jpg" alt="" width="56" height="56"><span><b>Dorosły od zera</b><small>uczy Kuba</small></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
+          <a class="hq-t hq-j" href="#dobierz" data-pick="plywa" data-ev="hero-plywa"><img src="img/twarz-jakub.jpg" alt="" width="56" height="56"><span><b>Dorosły, który już pływa</b><small>technika, triathlon · Jakub</small></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
+          <a class="hq-t hq-j" href="#dobierz" data-pick="sluzby" data-ev="hero-sluzby"><img src="img/twarz-jakub.jpg" alt="" width="56" height="56"><span><b>Kandydat do służb</b><small>straż, policja, wojsko · Jakub</small></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
+          <a class="hq-t hq-i" href="#dobierz" data-pick="iza" data-ev="hero-iza"><img src="img/twarz-iza.jpg" alt="" width="56" height="56"><span><b>Dziecko lub dorosły, dni powszednie</b><small>uczy Iza</small></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
+        </div>
+        <p class="hq-tel">Nie wiesz, do kogo? Zadzwoń: <a href="tel:+48691325011">691&nbsp;325&nbsp;011</a></p>
       </div>
       <p class="trust">Sportowiec Roku 2025 w powiecie pszczyńskim · Instruktor sportu – pływanie · Ratownik wodny WOPR</p>
       </div>
@@ -830,44 +876,6 @@ footer a:hover{color:var(--deep-fg)}
     <div class="wave bottom" aria-hidden="true"><svg viewBox="0 0 1440 46" preserveAspectRatio="none"><path d="M0 26C160 6 320 4 480 16s320 30 480 24 320-30 480-26V46H0z" fill="currentColor"/></svg></div>
   </section>
 
-  <section class="sec grupy" id="grupy" aria-labelledby="grupy-h">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="label"><span class="new-tag">Nowość</span> zbieramy chętnych</p>
-        <h2 class="cond" id="grupy-h">Grupy pływackie</h2>
-        <p>Obok lekcji 1:1 otwieramy dwie grupy na basenie Goczuś. Grupa ruszy, gdy zbierze się komplet. Lekcje 1:1 zostają bez zmian.</p>
-      </div>
-      <div class="g-cards">
-        <article class="g-card g-dor">
-          <p class="g-who">Dorośli, którzy już pływają</p>
-          <ul class="g-slots" aria-label="Terminy do wyboru"><li><span class="g-day cond">Środa</span><span class="g-time num"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 4.8V8l2.2 1.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>20:00–21:00</span></li><li><span class="g-day cond">Piątek</span><span class="g-time num"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 4.8V8l2.2 1.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>20:00–21:00</span></li></ul>
-          <p class="g-pick">W zgłoszeniu zaznaczasz, który dzień pasuje.</p>
-          <p class="g-what">Technika i kraul. Do 10 osób na torze.</p>
-        </article>
-        <article class="g-card g-dz">
-          <p class="g-who">Dzieci, które swobodnie pływają kraulem</p>
-          <ul class="g-slots" aria-label="Termin"><li><span class="g-day cond">Sobota</span><span class="g-time num"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 4.8V8l2.2 1.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>13:30–15:00</span></li></ul>
-          <p class="g-what">Technika, nawroty, starty i wytrzymałość.</p>
-        </article>
-      </div>
-      <div class="g-cta">
-        <a class="btn btn-navy" href="#grupa-zapis" data-ev="grupy-przycisk">Zgłoś się do grupy<span class="g-ic" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4.5 6.5 8 10l3.5-3.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-        <p>Zgłoszenie nie zobowiązuje.</p>
-      </div>
-      <div class="g-panel">
-        <div class="g-how">
-          <h3 class="cond">Jak to działa</h3>
-          <ol>
-            <li><span><b>Zostawiasz zgłoszenie.</b> Formularz albo SMS.</span></li>
-            <li><span><b>Zbieramy komplet.</b> Grupa rusza, gdy są chętni.</span></li>
-            <li><span><b>Oddzwaniamy.</b> Z ceną i datą startu. Wtedy decydujesz.</span></li>
-          </ol>
-          <p class="g-sms">Wolisz SMS? Wyślij na <a href="tel:+48691325011">691&nbsp;325&nbsp;011</a> hasło GRUPA, imię i wiek.</p>
-        </div>
-        <div id="grupa-zapis" class="g-form" tabindex="-1"><div data-grupa="sekcja"></div></div>
-      </div>
-    </div>
-  </section>
 
   <section class="sec" id="zajecia">
     <div class="wrap">
@@ -933,48 +941,6 @@ footer a:hover{color:var(--deep-fg)}
     </div>
   </section>
 
-  <section class="sec" id="cennik">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="label">Cennik</p>
-        <h2 class="cond">Ile to kosztuje</h2>
-        <p>Ta sama cena u każdego instruktora. Płacisz za lekcję z instruktorem, bilet wstępu na basen kupujesz osobno w kasie pływalni.</p>
-      </div>
-      <div class="pricing">
-        <div class="table">
-          <div class="grp">Lekcje pływania</div>
-          <div class="r"><span class="n">Lekcja 45 min</span><span class="p">120 zł</span><span class="d">Jeden na jeden. Polecana dla dzieci i osób, które dopiero zaczynają.</span></div>
-          <div class="r"><span class="n">Lekcja 60 min</span><span class="p">140 zł</span><span class="d">Jeden na jeden.</span></div>
-          <div class="r"><span class="n">Pakiet 5 lekcji 45 min<span class="tag">50 zł taniej</span></span><span class="p">550 zł</span><span class="d">110 zł za lekcję, ważny 10 tygodni od pierwszej lekcji</span></div>
-          <div class="r"><span class="n">Pakiet 5 lekcji 60 min<span class="tag">50 zł taniej</span></span><span class="p">650 zł</span><span class="d">130 zł za lekcję, ważny 10 tygodni od pierwszej lekcji</span></div>
-          <div class="grp">Lekcja w dwójkę</div>
-          <div class="r"><span class="n">Dwie osoby, 45 min</span><span class="p">200 zł</span><span class="d">100 zł za osobę. Dla rodzeństwa albo dzieci w podobnym wieku i na podobnym poziomie. Umawiana telefonicznie.</span></div>
-          <div class="r"><span class="n">Dwie osoby, 60 min</span><span class="p">230 zł</span><span class="d">115 zł za osobę.</span></div>
-          <p class="pair-note"><b>Polecamy jednak lekcje 1:1.</b> Dzieci zwykle rozwijają się w różnym tempie: jedno wyrywa do przodu, drugie potrzebuje więcej uwagi. Wtedy szybsze zwalnia, żeby wolniejsze nadążyło. Dwie osobne lekcje 45 min to 240 zł: tylko 40 zł więcej, a każde dziecko ma instruktora dla siebie.</p>
-          <div class="grp">Test sprawnościowy do służb mundurowych</div>
-          <div class="r"><span class="n">Diagnostyka</span><span class="p">280 zł</span><span class="d">2 spotkania: poziom na lądzie i w wodzie, plan przygotowań</span></div>
-          <div class="r"><span class="n">Abonament miesięczny</span><span class="p">od 430 zł</span><span class="d">Od 2 spotkań w miesiącu. Liczba spotkań rośnie bliżej egzaminu. <a href="testy-sprawnosciowe.html">Straż, policja, wojsko: szczegóły</a></span></div>
-        </div>
-        <aside class="rules" id="zasady">
-          <h3 class="cond">Odwoływanie lekcji</h3>
-          <p class="rules-lead">Wystarczy SMS albo telefon do instruktora. Liczy się jedno: czy dajesz znać co najmniej 24 godziny przed lekcją.</p>
-          <figure class="tl">
-            <figcaption>Przykład: lekcja w środę o 17:00</figcaption>
-            <div class="tl-zones"><span class="f"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Odwołujesz za darmo</span><span class="p"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Płatna</span></div>
-            <div class="tl-bar" aria-hidden="true"><i></i><i></i></div>
-            <div class="tl-ticks"><span>wt 17:00</span><span>śr 17:00</span></div>
-          </figure>
-          <ul class="rl">
-            <li class="ok"><span class="ic"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><b>Co najmniej 24 h przed lekcją</b><p>Nic nie płacisz. Umawiamy inny termin.</p></div></li>
-            <li class="no"><span class="ic"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><div><b>Mniej niż 24 h przed albo nieobecność</b><p>Lekcja jest płatna. Przy pakiecie odliczamy ją z pakietu: z 5 lekcji zostają 4.</p></div></li>
-            <li class="info"><span class="ic"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.8 8a5.2 5.2 0 1 0 1.6-3.8M4.2 1.8v2.6h2.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><b>Odwołuje instruktor</b><p>Nic nie płacisz. Umawiamy inny termin.</p></div></li>
-            <li class="info"><span class="ic"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="3.5" width="11" height="10" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M2.5 7h11M5.5 2v3M10.5 2v3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><div><b>Abonament na test do straży</b><p>Spotkanie odwołane co najmniej 24 h wcześniej nie przepada, tylko przechodzi na kolejny miesiąc.</p></div></li>
-          </ul>
-        </aside>
-      </div>
-    </div>
-  </section>
-
   <section class="sec reviews" id="opinie">
     <div class="wrap">
       <div class="sec-head">
@@ -1017,6 +983,88 @@ footer a:hover{color:var(--deep-fg)}
       <p class="rev-note">Wybrane opinie kursantów z wizytówki Woda &amp; Fitness w Google. <a href="https://www.google.com/maps/search/?api=1&amp;query=Woda+%26+Fitness+Jakub+Nachy%C5%82a" rel="noopener">Zobacz wszystkie opinie</a></p>
     </div>
   </section>
+
+  <section class="sec grupy" id="grupy" aria-labelledby="grupy-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="label"><span class="new-tag">Nowość</span> zbieramy chętnych</p>
+        <h2 class="cond" id="grupy-h">Grupy pływackie</h2>
+        <p>Obok lekcji 1:1 otwieramy dwie grupy na basenie Goczuś. Grupa ruszy, gdy zbierze się komplet. Lekcje 1:1 zostają bez zmian.</p>
+      </div>
+      <div class="g-cards">
+        <article class="g-card g-dor">
+          <p class="g-who">Dorośli, którzy już pływają</p>
+          <ul class="g-slots" aria-label="Terminy do wyboru"><li><span class="g-day cond">Środa</span><span class="g-time num"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 4.8V8l2.2 1.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>20:00–21:00</span></li><li><span class="g-day cond">Piątek</span><span class="g-time num"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 4.8V8l2.2 1.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>20:00–21:00</span></li></ul>
+          <p class="g-pick">W zgłoszeniu zaznaczasz, który dzień pasuje.</p>
+          <p class="g-what">Technika i kraul. Do 10 osób na torze.</p>
+        </article>
+        <article class="g-card g-dz">
+          <p class="g-who">Dzieci, które swobodnie pływają kraulem</p>
+          <ul class="g-slots" aria-label="Termin"><li><span class="g-day cond">Sobota</span><span class="g-time num"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 4.8V8l2.2 1.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>13:30–15:00</span></li></ul>
+          <p class="g-what">Technika, nawroty, starty i wytrzymałość.</p>
+        </article>
+      </div>
+      <div class="g-cta">
+        <a class="btn btn-navy" href="#grupa-zapis" data-ev="grupy-przycisk">Zgłoś się do grupy<span class="g-ic" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4.5 6.5 8 10l3.5-3.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+        <p>Zgłoszenie nie zobowiązuje.</p>
+      </div>
+      <div class="g-panel" id="g-panel">
+        <div class="g-how">
+          <h3 class="cond">Jak to działa</h3>
+          <ol>
+            <li><span><b>Zostawiasz zgłoszenie.</b> Formularz albo SMS.</span></li>
+            <li><span><b>Zbieramy komplet.</b> Grupa rusza, gdy są chętni.</span></li>
+            <li><span><b>Oddzwaniamy.</b> Z ceną i datą startu. Wtedy decydujesz.</span></li>
+          </ol>
+          <p class="g-sms">Wolisz SMS? Wyślij na <a href="tel:+48691325011">691&nbsp;325&nbsp;011</a> hasło GRUPA, imię i wiek.</p>
+        </div>
+        <div id="grupa-zapis" class="g-form" tabindex="-1"><div data-grupa="sekcja"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="cennik">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="label">Cennik</p>
+        <h2 class="cond">Ile to kosztuje</h2>
+        <p>Ta sama cena u każdego instruktora. Płacisz za lekcję z instruktorem, bilet wstępu na basen kupujesz osobno w kasie pływalni.</p>
+      </div>
+      <div class="pricing">
+        <div class="table">
+          <div class="grp">Lekcje pływania</div>
+          <div class="r"><span class="n">Lekcja 45 min</span><span class="p">120 zł</span><span class="d">Jeden na jeden. Polecana dla dzieci i osób, które dopiero zaczynają.</span></div>
+          <div class="r"><span class="n">Lekcja 60 min</span><span class="p">140 zł</span><span class="d">Jeden na jeden.</span></div>
+          <div class="r"><span class="n">Pakiet 5 lekcji 45 min<span class="tag">50 zł taniej</span></span><span class="p">550 zł</span><span class="d">110 zł za lekcję, ważny 10 tygodni od pierwszej lekcji</span></div>
+          <div class="r"><span class="n">Pakiet 5 lekcji 60 min<span class="tag">50 zł taniej</span></span><span class="p">650 zł</span><span class="d">130 zł za lekcję, ważny 10 tygodni od pierwszej lekcji</span></div>
+          <div class="grp">Lekcja w dwójkę</div>
+          <div class="r"><span class="n">Dwie osoby, 45 min</span><span class="p">200 zł</span><span class="d">100 zł za osobę. Dla rodzeństwa albo dzieci w podobnym wieku i na podobnym poziomie. Umawiana telefonicznie.</span></div>
+          <div class="r"><span class="n">Dwie osoby, 60 min</span><span class="p">230 zł</span><span class="d">115 zł za osobę.</span></div>
+          <p class="pair-note"><b>Polecamy jednak lekcje 1:1.</b> Dzieci zwykle rozwijają się w różnym tempie: jedno wyrywa do przodu, drugie potrzebuje więcej uwagi. Wtedy szybsze zwalnia, żeby wolniejsze nadążyło. Dwie osobne lekcje 45 min to 240 zł: tylko 40 zł więcej, a każde dziecko ma instruktora dla siebie.</p>
+          <div class="grp">Test sprawnościowy do służb mundurowych</div>
+          <div class="r"><span class="n">Diagnostyka</span><span class="p">280 zł</span><span class="d">2 spotkania: poziom na lądzie i w wodzie, plan przygotowań</span></div>
+          <div class="r"><span class="n">Abonament miesięczny</span><span class="p">od 430 zł</span><span class="d">Od 2 spotkań w miesiącu. Liczba spotkań rośnie bliżej egzaminu. <a href="testy-sprawnosciowe.html">Straż, policja, wojsko: szczegóły</a></span></div>
+        </div>
+        <aside class="rules" id="zasady">
+          <h3 class="cond">Odwoływanie lekcji</h3>
+          <p class="rules-lead">Wystarczy SMS albo telefon do instruktora. Liczy się jedno: czy dajesz znać co najmniej 24 godziny przed lekcją.</p>
+          <figure class="tl">
+            <figcaption>Przykład: lekcja w środę o 17:00</figcaption>
+            <div class="tl-zones"><span class="f"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Odwołujesz za darmo</span><span class="p"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Płatna</span></div>
+            <div class="tl-bar" aria-hidden="true"><i></i><i></i></div>
+            <div class="tl-ticks"><span>wt 17:00</span><span>śr 17:00</span></div>
+          </figure>
+          <ul class="rl">
+            <li class="ok"><span class="ic"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><b>Co najmniej 24 h przed lekcją</b><p>Nic nie płacisz. Umawiamy inny termin.</p></div></li>
+            <li class="no"><span class="ic"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><div><b>Mniej niż 24 h przed albo nieobecność</b><p>Lekcja jest płatna. Przy pakiecie odliczamy ją z pakietu: z 5 lekcji zostają 4.</p></div></li>
+            <li class="info"><span class="ic"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.8 8a5.2 5.2 0 1 0 1.6-3.8M4.2 1.8v2.6h2.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><b>Odwołuje instruktor</b><p>Nic nie płacisz. Umawiamy inny termin.</p></div></li>
+            <li class="info"><span class="ic"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="3.5" width="11" height="10" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M2.5 7h11M5.5 2v3M10.5 2v3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><div><b>Abonament na test do straży</b><p>Spotkanie odwołane co najmniej 24 h wcześniej nie przepada, tylko przechodzi na kolejny miesiąc.</p></div></li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </section>
+
 
   <section class="sec steps-sec" id="pierwsza-lekcja">
     <div class="wrap">
@@ -1070,7 +1118,7 @@ footer a:hover{color:var(--deep-fg)}
             <ul class="creds" aria-label="Uprawnienia Jakuba">
               <li>Instruktor sportu – pływanie</li><li>Ratownik wodny WOPR</li><li>Płetwonurek SDI Open Water</li><li>Sternik motorowodny</li><li>Instruktor narciarstwa</li><li>Strażak</li>
             </ul>
-            <p>Woda &amp; Fitness to mój projekt życiowy. Wyrósł z lat spędzonych w klubie pływackim i z miłości do wody. Dziś startuję w triathlonie, na co dzień pracuję jako strażak, a na basenie pomagam ludziom poczuć się w wodzie pewnie i swobodnie: w ich tempie, bez pośpiechu i bez oceniania.</p>
+            <p class="tbio">Woda &amp; Fitness to mój projekt życiowy. Wyrósł z lat spędzonych w klubie pływackim i z miłości do wody. Dziś startuję w triathlonie, na co dzień pracuję jako strażak, a na basenie pomagam ludziom poczuć się w wodzie pewnie i swobodnie: w ich tempie, bez pośpiechu i bez oceniania.</p>
             <p class="tfor">Prowadzi: doskonalenie techniki dorosłych, kraul dla triathlonistów, test do straży.</p>
             <a class="btn btn-j" href="https://calendar.app.google/oh15gMd5uZZ4uTGr5" target="_blank" rel="noopener"><img class="bface" src="img/twarz-jakub.jpg" alt="" width="56" height="56">Zarezerwuj u Jakuba <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
           </div>
@@ -1084,7 +1132,7 @@ footer a:hover{color:var(--deep-fg)}
             <ul class="creds" aria-label="Doświadczenie Kuby">
               <li>Instruktor pływania</li><li>Dzieci od 6 lat</li><li>SMS Oświęcim</li><li>Starty w Mistrzostwach Polski</li><li>128 medali · 14 pucharów</li>
             </ul>
-            <p>Pływa od piątego roku życia, a w pierwszych zawodach wystartował rok później. Zaczynał w UMKS Goczałkowice, potem reprezentował MUKS Gilus Gilowice, a przez całe liceum trenował w Szkole Mistrzostwa Sportowego w Oświęcimiu, startując w Mistrzostwach Polski i Małopolski. Jego mocna strona: technikę tłumaczy prostymi słowami, tak że od razu wiadomo, co poprawić.</p>
+            <p class="tbio">Pływa od piątego roku życia, a w pierwszych zawodach wystartował rok później. Zaczynał w UMKS Goczałkowice, potem reprezentował MUKS Gilus Gilowice, a przez całe liceum trenował w Szkole Mistrzostwa Sportowego w Oświęcimiu, startując w Mistrzostwach Polski i Małopolski. Jego mocna strona: technikę tłumaczy prostymi słowami, tak że od razu wiadomo, co poprawić.</p>
             <p class="tfor">Prowadzi: dzieci od 6 lat na każdym poziomie, także doskonalenie techniki (młodsze na lekcję próbną), oraz dorosłych od zera.</p>
             <a class="btn btn-k" href="https://calendar.app.google/XdePtHMeZuQZpZiy5" target="_blank" rel="noopener"><img class="bface" src="img/twarz-kuba-basen.jpg" alt="" width="56" height="56">Zarezerwuj u Kuby <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
           </div>
@@ -1098,7 +1146,7 @@ footer a:hover{color:var(--deep-fg)}
             <ul class="creds" aria-label="Doświadczenie Izy">
               <li>Instruktorka pływania</li><li>Dzieci od 6 lat i dorośli</li><li>UKS Aquatica Pawłowice · UKS Salmo Żory</li><li>Medale Mistrzostw Śląska i Akademickich Mistrzostw Polski</li>
             </ul>
-            <p>Iza zaczęła przygodę z pływaniem w wieku 4 lat. Reprezentowała UKS Aquatica Pawłowice, a następnie UKS Salmo Żory. Podczas studiów uczyła pływania we wrocławskich szkółkach pływackich. Do nauki podchodzi ze spokojem i zaangażowaniem, dbając o potrzeby i komfort każdej osoby. Stawia na poprawną technikę i różnorodne, ciekawe ćwiczenia, które pomagają przełamywać bariery, budować pewność siebie w wodzie i czerpać radość z pływania.</p>
+            <p class="tbio">Iza zaczęła przygodę z pływaniem w wieku 4 lat. Reprezentowała UKS Aquatica Pawłowice, a następnie UKS Salmo Żory. Podczas studiów uczyła pływania we wrocławskich szkółkach pływackich. Do nauki podchodzi ze spokojem i zaangażowaniem, dbając o potrzeby i komfort każdej osoby. Stawia na poprawną technikę i różnorodne, ciekawe ćwiczenia, które pomagają przełamywać bariery, budować pewność siebie w wodzie i czerpać radość z pływania.</p>
             <p class="tfor">Prowadzi: dzieci od 6 lat i dorosłych, od pierwszych kroków w wodzie po technikę.</p>
             <a class="btn btn-i" href="https://calendar.app.google/LEUizwAQN2vpZLUg6" target="_blank" rel="noopener"><img class="bface" src="img/twarz-iza.jpg" alt="" width="56" height="56">Zarezerwuj u Izy <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
           </div>
@@ -1449,7 +1497,14 @@ footer a:hover{color:var(--deep-fg)}
     if(c && desk() && pc){ e.preventDefault(); showCal(c.getAttribute("data-cal")||c.getAttribute("data-cta")); pc.scrollIntoView({behavior:"smooth",block:"start"}); }
   });
   document.querySelectorAll('.opt[data-q="who"]').forEach(function(b){ b.addEventListener("click",function(){ pick(b.getAttribute("data-v"),true); }); });
-  document.querySelectorAll("[data-pick]").forEach(function(a){ a.addEventListener("click",function(){ pick(a.getAttribute("data-pick"),false); }); });
+  document.querySelectorAll("[data-pick]").forEach(function(a){ a.addEventListener("click",function(e){
+    var v=a.getAttribute("data-pick");
+    if(!a.classList.contains("hq-t")){ pick(v,false); return; }
+    /* wybór z pierwszego ekranu: od razu karta z ceną i terminami */
+    e.preventDefault(); pk.classList.remove("rv","pre"); pick(v,false);
+    /* po chwili, bo okno Regulaminu na komputerze samo ustawia fokus niżej */
+    setTimeout(function(){ (desk()?pk:out).scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"}); },60);
+  }); });
   render();
 })();
 </script>
@@ -1460,6 +1515,20 @@ footer a:hover{color:var(--deep-fg)}
   /* pasek znika przy kalendarzach i przy formularzu grup (nie zasłania pól) */
   var seen={}, io=new IntersectionObserver(function(es){ es.forEach(function(e){ seen[e.target.id]=e.isIntersecting; }); var h=false; for(var k in seen) if(seen[k]) h=true; bar.classList.toggle("hide", h); },{threshold:0.15});
   io.observe(target); var g=document.getElementById("grupa-zapis"); if(g) io.observe(g);
+  var hw=document.getElementById("hero-wybor"); if(hw) io.observe(hw);
+})();
+/* telefon: formularz grup rozwija się po dotknięciu, opisy trenerów po „Więcej” */
+(function(){
+  var gp=document.getElementById("g-panel");
+  function open(){ if(gp) gp.classList.add("open"); }
+  function byHash(){ if(/^#(grupy|grupa-zapis)$/.test(location.hash)){ open(); if(location.hash==="#grupa-zapis"){ var f=document.getElementById("grupa-zapis"); if(f) f.scrollIntoView(); } } }
+  document.addEventListener("click",function(e){ if(e.target.closest&&e.target.closest('a[href="#grupa-zapis"]')) open(); },true);
+  byHash(); window.addEventListener("hashchange",byHash);
+  document.querySelectorAll(".tbio").forEach(function(p){
+    var b=document.createElement("button"); b.type="button"; b.className="tmore"; b.textContent="Więcej"; b.setAttribute("aria-expanded","false");
+    p.classList.add("short"); p.after(b);
+    b.addEventListener("click",function(){ var s=p.classList.toggle("short"); b.textContent=s?"Więcej":"Mniej"; b.setAttribute("aria-expanded",s?"false":"true"); });
+  });
 })();
 </script>
 <script>
