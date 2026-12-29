@@ -1429,7 +1429,7 @@ footer a:hover{color:var(--deep-fg)}
   var ARROW='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
   var state={who:null,pkg:false};
   var out=document.getElementById("picker-out"), pk=document.getElementById("dobierz"), pc=document.getElementById("picker-cal");
-  var EMB={k:"https://calendar.google.com/calendar/appointments/schedules/AcZssZ1GHwEcdQ8Ak6Oux_ymi6aOMwKeFJ_EGhbKg-RToQY2Ih7EFewDdsqBOL1IBMdHO6XQx_b4T0Jl?gv=true",j:"https://calendar.google.com/calendar/appointments/schedules/AcZssZ3ZrIUXqaUkBnpbHWyr8IeXHsm0-k5RuqmqEyNsVcqcRkmqPQFRkKIck0vHacT2p7Oi2rsMgYbT?gv=true"}, LNK={k:L2,j:L1,i:L3}, WHO={k:WK,j:WJ,i:WI}, NAME={k:"Kuba Strządała",j:"Jakub Nachyła",i:"Izabela Kusak"}, calK=null;
+  var EMB={k:"https://calendar.google.com/calendar/appointments/schedules/AcZssZ1GHwEcdQ8Ak6Oux_ymi6aOMwKeFJ_EGhbKg-RToQY2Ih7EFewDdsqBOL1IBMdHO6XQx_b4T0Jl?gv=true",j:"https://calendar.google.com/calendar/appointments/schedules/AcZssZ3ZrIUXqaUkBnpbHWyr8IeXHsm0-k5RuqmqEyNsVcqcRkmqPQFRkKIck0vHacT2p7Oi2rsMgYbT?gv=true",i:"https://calendar.google.com/calendar/appointments/schedules/AcZssZ0XyCsblGOTHZngl6KJ8CC0JbYJCwZ2B_2NqKov4w8HsXKHfMhiZKTN9sIeqZJa4tPz8G3ShK_4?gv=true"}, LNK={k:L2,j:L1,i:L3}, WHO={k:WK,j:WJ,i:WI}, NAME={k:"Kuba Strządała",j:"Jakub Nachyła",i:"Izabela Kusak"}, calK=null;
   var LEN="W kalendarzu rezerwujesz godzinę, a długość (45 lub 60 min) podajesz przy rezerwacji.";
   var PKG='<p class="po-rules-h">Jak działa pakiet</p><ul class="po-rules"><li>Płacisz z góry, na pierwszej lekcji.</li><li>Ważny 10 tygodni od pierwszej lekcji.</li><li>W kalendarzu rezerwujesz pierwszą lekcję i dopisujesz „pakiet”. Kolejne terminy ustalacie na zajęciach.</li></ul>';
   function desk(){ return window.matchMedia("(min-width:861px)").matches; }
@@ -1465,15 +1465,15 @@ footer a:hover{color:var(--deep-fg)}
     } else if(state.who==="dziecko"){
       h="Lekcje dla dziecka"; p="Dzieci od 6 lat, każdy poziom: od oswojenia z wodą po doskonalenie techniki u dzieci, które już pływają kraulem. Dziecko ma mniej niż 6 lat? Zacznij od lekcji próbnej.";
       tg=true; pr=prices(true); who="Uczy "+WK; cta=btn(L2,"Zobacz wolne terminy","k");
-      notes=[state.pkg?"":LEN,'W dni powszednie dzieci uczy też Izabela Kusak: <a href="'+L3+'" target="_blank" rel="noopener">zobacz terminy Izy</a>.','Żaden termin nie pasuje? Zadzwoń lub napisz SMS do Kuby: <a href="tel:+48602467372">602 467 372</a>.'];
+      notes=[state.pkg?"":LEN,'W dni powszednie dzieci uczy też Izabela Kusak: '+swap("i","zobacz terminy Izy")+'.','Żaden termin nie pasuje? Zadzwoń lub napisz SMS do Kuby: <a href="tel:+48602467372">602 467 372</a>.'];
       if(!state.pkg) notes.push('Dwoje dzieci na podobnym poziomie? Możliwa <a href="#cennik">lekcja w dwójkę</a>: 200\u00a0zł za 45\u00a0min, umawiana telefonicznie.');
     } else if(state.who==="zero"){
       h="Nauka pływania od zera"; p="Od pierwszego wejścia do wody do swobodnego pływania. Bez grupy, w Twoim tempie i bez oceniania.";
       tg=true; pr=prices(false); who="Uczy "+WK; cta=btn(L2,"Zobacz wolne terminy","k");
-      notes=[state.pkg?"":LEN,'Nie pasuje żaden termin? <a href="'+L3+'" target="_blank" rel="noopener">Zobacz terminy Izabeli Kusak</a> (dni powszednie) albo '+swap("j","terminy Jakuba Nachyły")+'.'];
+      notes=[state.pkg?"":LEN,'Nie pasuje żaden termin? '+swap("i","Zobacz terminy Izabeli Kusak")+' (dni powszednie) albo '+swap("j","terminy Jakuba Nachyły")+'.'];
     } else if(state.who==="iza"){
       h="Dzieci i dorośli w dni powszednie"; p="Dzieci od 6 lat i dorośli, od pierwszych kroków w wodzie po technikę. Zajęcia od poniedziałku do piątku.";
-      tg=true; pr=prices(false); who="Uczy "+WI; cta='<a class="btn btn-i" href="'+L3+'" target="_blank" rel="noopener"><img class="bface" src="'+FACE.i+'" alt="" width="56" height="56">Zobacz wolne terminy '+ARROW+'</a>';
+      tg=true; pr=prices(false); who="Uczy "+WI; cta=btn(L3,"Zobacz wolne terminy","i");
       notes=[state.pkg?"":LEN,'Nie pasuje żaden termin? '+swap("k","Zobacz terminy Kuby Strządały")];
     } else if(state.who==="plywa"){
       h="Technika i triathlon"; p="Oddech, ułożenie ciała, praca ramion. Pływasz dłużej i z mniejszym wysiłkiem, a w triathlonie wychodzisz z wody z siłami na rower.";
