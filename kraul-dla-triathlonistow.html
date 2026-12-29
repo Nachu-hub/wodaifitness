@@ -724,6 +724,54 @@ footer a:hover{color:var(--deep-fg)}
 .book p.alt a,.book .more a{color:var(--deep-fg)}
 .book .more{margin:0;color:var(--deep-muted);font-size:.92rem;line-height:1.7}
 .book .more span{font-weight:600;color:var(--deep-fg)}
+
+/* ---------- pierwszy ekran: konkrety i terminy od razu ---------- */
+.hero .hero-copy{gap:22px}
+.hero .facts{margin-top:0}
+.hero .facts a{color:inherit;text-decoration-thickness:1.5px;text-underline-offset:4px}
+.hq{display:flex;flex-direction:column;gap:12px}
+.hq-h{font-size:clamp(1.4rem,2.4vw,1.8rem);line-height:1}
+.hq-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.hq-grid.one{grid-template-columns:minmax(0,26rem)}
+.hq-t{--c:var(--jakub);--on:#FFFFFF;display:grid;grid-template-columns:44px minmax(0,1fr) 18px;align-items:center;gap:14px;min-height:66px;padding:10px 18px 10px 12px;border-radius:14px;background:var(--c);color:var(--on);text-decoration:none;transition:transform .2s ease}
+.hq-k{--c:var(--kuba);--on:#0B1A33}.hq-i{--c:var(--iza);--on:#0B1A33}
+.hq-t img{width:44px;height:44px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px rgba(255,255,255,.9)}
+.hq-t b{display:block;font-family:var(--display);font-stretch:80%;font-variation-settings:"wdth" 80;font-weight:800;text-transform:uppercase;letter-spacing:.02em;font-size:1.12rem;line-height:1.1}
+.hq-t small{display:block;margin-top:4px;font-size:.88rem;font-weight:500;line-height:1.25}
+.hq-t svg{width:18px;height:18px;transition:transform .2s ease}
+.hq-t:hover{transform:translateY(-1px)}.hq-t:hover svg{transform:translateX(3px)}
+.hq-t:focus-visible{outline:3px solid var(--deep-fg);outline-offset:3px;border-radius:14px}
+.hq-tel{font-size:.95rem;color:var(--deep-muted)}
+.hq-tel a{color:var(--deep-fg);font-weight:600;display:inline-block;padding:6px 0}
+.podium-band .who{border:0;padding:0;background:none;white-space:normal;border-radius:0;color:var(--deep-muted);font-weight:400}
+.tmore{display:none}
+@media (max-width:640px){
+  .hero .wrap{padding-top:16px;gap:18px}
+  .hero .hero-copy{gap:15px}
+  .hero-photo{aspect-ratio:2/1}
+  .hero-photo img{object-position:50% 9%}
+  .hero h1{font-size:clamp(2.2rem,10.4vw,2.7rem)}
+  .hero .label{font-size:.68rem;letter-spacing:.09em}
+  .hero .lede{font-size:1.02rem;line-height:1.45}
+  .facts{padding-top:14px}
+  .hq-grid,.hq-grid.one{grid-template-columns:minmax(0,1fr);gap:8px}
+  .hq-t{min-height:60px;padding-block:8px}
+}
+@media (max-width:640px) and (max-height:740px){.hero-photo{aspect-ratio:3/1}.hero .wrap{padding-top:12px;gap:14px}.hero .hero-copy{gap:12px}}
+@media (max-width:820px){
+  .js .bio.short{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+  .tmore{display:inline-block;align-self:flex-start;margin-top:-10px;padding:8px 0;border:0;background:none;color:var(--deep-fg);font:inherit;font-weight:600;font-size:.95rem;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+  .tmore:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+}
+@media (max-width:460px){
+  .lead-coach .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .lead-coach .stat,.lead-coach .stat:nth-child(even){padding:16px 10px 16px 0}
+  .lead-coach .stat:nth-child(even){padding:16px 0 16px 14px}
+  .lead-coach .stat:nth-child(odd){border-right:1px solid var(--deep-line)}
+  .lead-coach .stat b{font-size:2rem}
+  .lead-coach .stat span{font-size:.84rem}
+}
+@media (prefers-reduced-motion: reduce){.hq-t,.hq-t svg{transition:none}.hq-t:hover,.hq-t:hover svg{transform:none}}
 </style>
 </head>
 <body>
@@ -748,18 +796,19 @@ footer a:hover{color:var(--deep-fg)}
       <div class="hero-copy">
         <p class="label">Kryta Pływalnia Goczuś · Goczałkowice-Zdrój · ok. 6 km od Pszczyny</p>
         <h1 class="cond">Kraul <em>dla triathlonistów</em><span class="loc">Pszczyna i Goczałkowice-Zdrój</span></h1>
-        <p class="lede">Oddech, ułożenie ciała, praca ramion. Pływasz ekonomiczniej i wychodzisz z wody z siłami na rower. Uczy Cię trener, który sam startuje na dystansie 70.3.</p>
-        <p class="by">Prowadzi <span class="who who-j"><img src="img/twarz-jakub.jpg" alt="" width="56" height="56">Jakub Nachyła</span></p>
-        <div class="cta">
-          <a class="btn btn-j" href="https://calendar.app.google/oh15gMd5uZZ4uTGr5" target="_blank" rel="noopener"><img class="bface" src="img/twarz-jakub.jpg" alt="" width="56" height="56">Zobacz wolne terminy <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
-          <a class="btn btn-line" href="#cennik">Cennik</a>
+        <p class="lede">Pływasz ekonomiczniej i wychodzisz z wody z siłami na rower. Uczy Cię trener, który sam startuje na dystansie 70.3.</p>
+        <div class="facts">
+          <div><b><a href="#cennik">od 120 zł</a></b><span>lekcja 45 lub 60 min</span></div>
+          <div><b><a href="#opinie">5,0 ★</a></b><span>17 opinii w Google</span></div>
+          <div><b>4:28:20</b><span>mój 70.3, Warszawa 2026</span></div>
+        </div>
+        <div class="hq" id="hero-wybor">
+          <div class="hq-grid one">
+            <a class="hq-t hq-j" href="https://calendar.app.google/oh15gMd5uZZ4uTGr5" target="_blank" rel="noopener"><img src="img/twarz-jakub.jpg" alt="" width="56" height="56"><span><b>Zobacz wolne terminy</b><small>Prowadzi Jakub Nachyła</small></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
+          </div>
+          <p class="hq-tel">Wolisz zadzwonić? <a href="tel:+48691325011">691&nbsp;325&nbsp;011</a></p>
         </div>
         <p class="trust">Ironman 70.3 Warszawa 2026: 4:28:20 · 1. miejsce w kategorii wiekowej na Mistrzostwach Polski Strażaków w triathlonie (2025 i 2026)</p>
-        <div class="facts">
-          <div><b>4:28:20</b><span>mój 70.3, Warszawa 2026</span></div>
-          <div><b>120 zł</b><span>lekcja 45 min</span></div>
-          <div><b>1:1</b><span>basen 25 m</span></div>
-        </div>
       </div>
       <figure class="hero-photo" style="--pos:50% 25%"><picture><source srcset="img/zawody-strefa-zmian.webp" type="image/webp"><img src="img/zawody-strefa-zmian.jpg" alt="Jakub Nachyła w koszulce Woda &amp; Fitness przy rowerze w strefie zmian" width="750" height="1000" fetchpriority="high"></picture></figure>
     </div>
@@ -798,113 +847,6 @@ footer a:hover{color:var(--deep-fg)}
       <div class="svc-foot">
         <p><b>Pływasz, ale nie trenujesz do triathlonu?</b> Zobacz <a href="technika-plywania-dla-doroslych.html">doskonalenie techniki pływania dla dorosłych</a>. Cena i zasady są takie same.</p>
         <a class="btn btn-j btn-sm" href="https://calendar.app.google/oh15gMd5uZZ4uTGr5" target="_blank" rel="noopener"><img class="bface" src="img/twarz-jakub.jpg" alt="" width="56" height="56">Moje terminy <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
-      </div>
-    </div>
-  </section>
-
-  <section class="race" id="zawody">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="label">Na zawodach</p>
-        <h2 class="cond">Sam startuję na dystansie 70.3</h2>
-        <p>Techniki, której uczę na basenie, używam na każdym starcie, więc wiem, czego potrzebujesz w wodzie. Liczby i zdjęcia z ostatnich sezonów.</p>
-      </div>
-      <div class="stats race-stats">
-          <div class="stat"><b data-time="16100">4:28:20</b><span>Ironman 70.3 Warszawa 2026, rekord życiowy</span></div>
-          <div class="stat"><b data-time="8183">2:16:23</b><span>Mistrzostwa Polski Strażaków w triathlonie, Kraśnik: 1. miejsce w kategorii wiekowej w 2025 i 2026 (czas z 2025)</span></div>
-          <div class="stat"><b data-time="16801">4:40:01</b><span>Mistrzostwa Polski w triathlonie na dystansie 1/2 IM, Sieraków 2025: 3. miejsce M18–24</span></div>
-          <div class="stat"><b>56,36&nbsp;s</b><span>100 m kraulem, brąz na Mistrzostwach Polski Służb Mundurowych w pływaniu, Szczytno 2025</span></div>
-      </div>
-      <ul class="race-grid">
-        <li><picture><source srcset="img/zawody-rower.webp" type="image/webp"><img src="img/zawody-rower.jpg" alt="Jakub Nachyła prowadzi rower czasowy, na plecach napis Jakub Nachyła" width="750" height="1000" loading="lazy"></picture></li>
-        <li><picture><source srcset="img/zawody-numer.webp" type="image/webp"><img src="img/zawody-numer.jpg" alt="Numer startowy 260 wypisany na łydce" width="750" height="1000" loading="lazy"></picture></li>
-        <li><picture><source srcset="img/hero-podwodne.webp" type="image/webp"><img src="img/hero-podwodne.jpg" alt="Jakub Nachyła płynie kraulem pod wodą wzdłuż toru basenu" width="800" height="1000" loading="lazy"></picture></li>
-      </ul>
-      <p class="race-note">Zdjęcia z zawodów: Daniel, <a href="https://www.instagram.com/den_cinematography/" rel="noopener">@den_cinematography</a></p>
-    </div>
-  </section>
-
-  <section class="water tips" id="poradniki">
-    <canvas data-water="coach" aria-hidden="true"></canvas>
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="label">Poradniki</p>
-        <h2 class="cond">Jeden błąd, jedna poprawka</h2>
-        <p>Krótkie rolki z mojego Instagrama: jedna z otwartej wody, jedna z basenu.</p>
-      </div>
-      <ul class="tips-grid two">
-        <li><a class="tip" href="https://www.instagram.com/p/DZ8A1ZVILiW/" target="_blank" rel="noopener">
-          <span class="tip-media"><picture><source srcset="img/poradnik-krokodyl.webp" type="image/webp"><img src="img/poradnik-krokodyl.jpg" alt="" width="540" height="960" loading="lazy"></picture><video data-mp4="img/poradnik-krokodyl.mp4" data-webm="img/poradnik-krokodyl.webm" muted loop playsinline disablepictureinpicture preload="none" aria-hidden="true" tabindex="-1"></video><span class="tip-views">70 tys.+ wyświetleń</span></span>
-          <span class="tip-body"><span class="k">Otwarta woda · triathlon</span><b>Oko krokodyla</b><span class="d">Podnosisz całą głowę, żeby zobaczyć boję, i toniesz od bioder. Wystarczy unieść nad wodę same oczy.</span><span class="go">Zobacz rolkę na Instagramie <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></span>
-        </a></li>
-        <li><a class="tip" href="https://www.instagram.com/p/Dc_hQzyoHrg/" target="_blank" rel="noopener">
-          <span class="tip-media"><picture><source srcset="img/poradnik-skraca.webp" type="image/webp"><img src="img/poradnik-skraca.jpg" alt="" width="540" height="960" loading="lazy"></picture><video data-mp4="img/poradnik-skraca.mp4" data-webm="img/poradnik-skraca.webm" muted loop playsinline disablepictureinpicture preload="none" aria-hidden="true" tabindex="-1"></video><span class="tip-views">50 tys.+ wyświetleń</span></span>
-          <span class="tip-body"><span class="k">Basen · kraul</span><b>Ten błąd cię skraca</b><span class="d">Pływasz płasko, tułów stoi, a ręka nie sięga daleko. Poprawka: ruch zaczyna się w tułowiu.</span><span class="go">Zobacz rolkę na Instagramie <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></span>
-        </a></li>
-      </ul>
-      <div class="tips-cta">
-        <p>Chcesz, żebym zobaczył Twój kraul na żywo?</p>
-        <a class="btn btn-j" href="https://calendar.app.google/oh15gMd5uZZ4uTGr5" target="_blank" rel="noopener"><img class="bface" src="img/twarz-jakub.jpg" alt="" width="56" height="56">Zobacz wolne terminy <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
-        <a class="btn btn-line" href="https://www.instagram.com/jakubnachyla/" target="_blank" rel="noopener">Więcej na Instagramie</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="water coach lead-coach" id="instruktor">
-    <canvas data-water="coach" aria-hidden="true"></canvas>
-    <div class="wrap">
-      <div class="coach-side">
-        <figure class="portrait"><picture><source srcset="img/trener-jakub.webp" type="image/webp"><img src="img/trener-jakub.jpg" alt="Jakub Nachyła w koszulce Woda &amp; Fitness na krytej pływalni" width="800" height="1000" loading="lazy" style="object-position:50% 22%"></picture></figure>
-      </div>
-      <div class="coach-copy">
-        <p class="label">Kto prowadzi</p>
-        <h2 class="cond">Jakub Nachyła, triathlonista i instruktor pływania</h2>
-        <p class="bio">Wyrosłem w klubie pływackim, dziś startuję w triathlonie, a na co dzień pracuję jako strażak. Na basenie uczę tego, czego sam używam na starcie: pływania, po którym zostają siły na rower.</p>
-        <ul class="creds" aria-label="Uprawnienia Jakuba">
-          <li>Instruktor sportu – pływanie</li><li>Ratownik wodny WOPR</li><li>Płetwonurek SDI Open Water</li><li>Strażak</li>
-        </ul>
-        <div class="stats">
-          <div class="stat"><b class="w">Nr 1</b><span>Sportowiec Roku 2025 w powiecie pszczyńskim, Plebiscyt Sportowy „Dziennika Zachodniego”</span></div>
-          <div class="stat"><b class="w">Złoto</b><span>Mistrzostwa Polski Służb Mundurowych w pływaniu, Szczytno 2025: sztafeta 4×50 m (klasyfikacja strażaków PSP)</span></div>
-        </div>
-        <p class="honors"><b>Wyróżnienia:</b> Nagroda Starosty Pszczyńskiego za osiągnięcia sportowe w 2025 r. · List gratulacyjny Burmistrza Pszczyny za wyniki sportowe (2026)</p>
-        <a class="btn btn-j" href="https://calendar.app.google/oh15gMd5uZZ4uTGr5" target="_blank" rel="noopener"><img class="bface" src="img/twarz-jakub.jpg" alt="" width="56" height="56">Zarezerwuj u Jakuba <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec flow-sec" id="pierwsza-lekcja">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="label">Pierwsza lekcja</p>
-        <h2 class="cond">Jak wygląda pierwsza lekcja</h2>
-        <p>Trzy kroki od rezerwacji do pracy nad Twoim kraulem.</p>
-      </div>
-      <div class="flow">
-        <ol class="vsteps">
-          <li class="vstep">
-            <h3 class="cond">Rezerwujesz termin</h3>
-            <p>W moim kalendarzu wybierasz wolną godzinę i podajesz, czy lekcja ma trwać 45, czy 60 minut. Potwierdzenie dostajesz mailem.</p>
-            <p class="meta">45 min: 120 zł · 60 min: 140 zł</p>
-          </li>
-          <li class="vstep">
-            <h3 class="cond">Spotykamy się na basenie</h3>
-            <p>Przy recepcji Krytej Pływalni Goczuś, 10 minut przed lekcją. Bilet kupujesz w kasie pływalni.</p>
-          </li>
-          <li class="vstep">
-            <h3 class="cond">Sprawdzam Twój kraul</h3>
-            <p>Na początku patrzę, jak pływasz, i razem ustalamy cel. Po zajęciach wiesz, nad czym pracujemy dalej. Przy pakiecie kolejne terminy ustalamy na zajęciach.</p>
-          </li>
-        </ol>
-        <aside class="rules">
-          <h3 class="cond">Co zabrać</h3>
-          <p class="rules-lead">Lekcje odbywają się na basenie sportowym 25 m.</p>
-          <ul class="rl">
-            <li class="info"><span class="ic"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="5" width="11" height="8.5" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5.5 5V3.6c0-.6.5-1.1 1.1-1.1h2.8c.6 0 1.1.5 1.1 1.1V5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span><div><b>Strój kąpielowy, okularki, klapki, ręcznik</b><p>Szorty są na pływalni zabronione. Czepek nie jest obowiązkowy, ale przy długich włosach bardzo się przydaje.</p></div></li>
-            <li class="info"><span class="ic"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 4.5h11v2.2a1.4 1.4 0 0 0 0 2.6v2.2h-11V9.3a1.4 1.4 0 0 0 0-2.6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span><div><b>Bilet na basen</b><p>Kupujesz go w kasie pływalni według jej cennika. Cena zajęć obejmuje samą lekcję.</p></div></li>
-            <li class="info"><span class="ic"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 5v3.2l2.2 1.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><div><b>10 minut przed lekcją</b><p>Spotykamy się przy recepcji Krytej Pływalni Goczuś.</p></div></li>
-          </ul>
-        </aside>
       </div>
     </div>
   </section>
@@ -963,6 +905,113 @@ footer a:hover{color:var(--deep-fg)}
             <li class="info"><span class="ic"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.8 8a5.2 5.2 0 1 0 1.6-3.8M4.2 1.8v2.6h2.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><b>Odwołuje instruktor</b><p>Nic nie płacisz. Umawiamy inny termin.</p></div></li>
           </ul>
         </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec flow-sec" id="pierwsza-lekcja">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="label">Pierwsza lekcja</p>
+        <h2 class="cond">Jak wygląda pierwsza lekcja</h2>
+        <p>Trzy kroki od rezerwacji do pracy nad Twoim kraulem.</p>
+      </div>
+      <div class="flow">
+        <ol class="vsteps">
+          <li class="vstep">
+            <h3 class="cond">Rezerwujesz termin</h3>
+            <p>W moim kalendarzu wybierasz wolną godzinę i podajesz, czy lekcja ma trwać 45, czy 60 minut. Potwierdzenie dostajesz mailem.</p>
+            <p class="meta">45 min: 120 zł · 60 min: 140 zł</p>
+          </li>
+          <li class="vstep">
+            <h3 class="cond">Spotykamy się na basenie</h3>
+            <p>Przy recepcji Krytej Pływalni Goczuś, 10 minut przed lekcją. Bilet kupujesz w kasie pływalni.</p>
+          </li>
+          <li class="vstep">
+            <h3 class="cond">Sprawdzam Twój kraul</h3>
+            <p>Na początku patrzę, jak pływasz, i razem ustalamy cel. Po zajęciach wiesz, nad czym pracujemy dalej. Przy pakiecie kolejne terminy ustalamy na zajęciach.</p>
+          </li>
+        </ol>
+        <aside class="rules">
+          <h3 class="cond">Co zabrać</h3>
+          <p class="rules-lead">Lekcje odbywają się na basenie sportowym 25 m.</p>
+          <ul class="rl">
+            <li class="info"><span class="ic"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="5" width="11" height="8.5" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5.5 5V3.6c0-.6.5-1.1 1.1-1.1h2.8c.6 0 1.1.5 1.1 1.1V5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span><div><b>Strój kąpielowy, okularki, klapki, ręcznik</b><p>Szorty są na pływalni zabronione. Czepek nie jest obowiązkowy, ale przy długich włosach bardzo się przydaje.</p></div></li>
+            <li class="info"><span class="ic"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 4.5h11v2.2a1.4 1.4 0 0 0 0 2.6v2.2h-11V9.3a1.4 1.4 0 0 0 0-2.6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span><div><b>Bilet na basen</b><p>Kupujesz go w kasie pływalni według jej cennika. Cena zajęć obejmuje samą lekcję.</p></div></li>
+            <li class="info"><span class="ic"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 5v3.2l2.2 1.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><div><b>10 minut przed lekcją</b><p>Spotykamy się przy recepcji Krytej Pływalni Goczuś.</p></div></li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="water coach lead-coach" id="instruktor">
+    <canvas data-water="coach" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <div class="coach-side">
+        <figure class="portrait"><picture><source srcset="img/trener-jakub.webp" type="image/webp"><img src="img/trener-jakub.jpg" alt="Jakub Nachyła w koszulce Woda &amp; Fitness na krytej pływalni" width="800" height="1000" loading="lazy" style="object-position:50% 22%"></picture></figure>
+      </div>
+      <div class="coach-copy">
+        <p class="label">Kto prowadzi</p>
+        <h2 class="cond">Jakub Nachyła, triathlonista i instruktor pływania</h2>
+        <p class="bio">Wyrosłem w klubie pływackim, dziś startuję w triathlonie, a na co dzień pracuję jako strażak. Na basenie uczę tego, czego sam używam na starcie: pływania, po którym zostają siły na rower.</p>
+        <ul class="creds" aria-label="Uprawnienia Jakuba">
+          <li>Instruktor sportu – pływanie</li><li>Ratownik wodny WOPR</li><li>Płetwonurek SDI Open Water</li><li>Strażak</li>
+        </ul>
+        <div class="stats">
+          <div class="stat"><b class="w">Nr 1</b><span>Sportowiec Roku 2025 w powiecie pszczyńskim, Plebiscyt Sportowy „Dziennika Zachodniego”</span></div>
+          <div class="stat"><b class="w">Złoto</b><span>Mistrzostwa Polski Służb Mundurowych w pływaniu, Szczytno 2025: sztafeta 4×50 m (klasyfikacja strażaków PSP)</span></div>
+        </div>
+        <p class="honors"><b>Wyróżnienia:</b> Nagroda Starosty Pszczyńskiego za osiągnięcia sportowe w 2025 r. · List gratulacyjny Burmistrza Pszczyny za wyniki sportowe (2026)</p>
+        <a class="btn btn-j" href="https://calendar.app.google/oh15gMd5uZZ4uTGr5" target="_blank" rel="noopener"><img class="bface" src="img/twarz-jakub.jpg" alt="" width="56" height="56">Zarezerwuj u Jakuba <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="race" id="zawody">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="label">Na zawodach</p>
+        <h2 class="cond">Sam startuję na dystansie 70.3</h2>
+        <p>Techniki, której uczę na basenie, używam na każdym starcie, więc wiem, czego potrzebujesz w wodzie. Liczby i zdjęcia z ostatnich sezonów.</p>
+      </div>
+      <div class="stats race-stats">
+          <div class="stat"><b data-time="16100">4:28:20</b><span>Ironman 70.3 Warszawa 2026, rekord życiowy</span></div>
+          <div class="stat"><b data-time="8183">2:16:23</b><span>Mistrzostwa Polski Strażaków w triathlonie, Kraśnik: 1. miejsce w kategorii wiekowej w 2025 i 2026 (czas z 2025)</span></div>
+          <div class="stat"><b data-time="16801">4:40:01</b><span>Mistrzostwa Polski w triathlonie na dystansie 1/2 IM, Sieraków 2025: 3. miejsce M18–24</span></div>
+          <div class="stat"><b>56,36&nbsp;s</b><span>100 m kraulem, brąz na Mistrzostwach Polski Służb Mundurowych w pływaniu, Szczytno 2025</span></div>
+      </div>
+      <ul class="race-grid">
+        <li><picture><source srcset="img/zawody-rower.webp" type="image/webp"><img src="img/zawody-rower.jpg" alt="Jakub Nachyła prowadzi rower czasowy, na plecach napis Jakub Nachyła" width="750" height="1000" loading="lazy"></picture></li>
+        <li><picture><source srcset="img/zawody-numer.webp" type="image/webp"><img src="img/zawody-numer.jpg" alt="Numer startowy 260 wypisany na łydce" width="750" height="1000" loading="lazy"></picture></li>
+        <li><picture><source srcset="img/hero-podwodne.webp" type="image/webp"><img src="img/hero-podwodne.jpg" alt="Jakub Nachyła płynie kraulem pod wodą wzdłuż toru basenu" width="800" height="1000" loading="lazy"></picture></li>
+      </ul>
+      <p class="race-note">Zdjęcia z zawodów: Daniel, <a href="https://www.instagram.com/den_cinematography/" rel="noopener">@den_cinematography</a></p>
+    </div>
+  </section>
+
+  <section class="water tips" id="poradniki">
+    <canvas data-water="coach" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="label">Poradniki</p>
+        <h2 class="cond">Jeden błąd, jedna poprawka</h2>
+        <p>Krótkie rolki z mojego Instagrama: jedna z otwartej wody, jedna z basenu.</p>
+      </div>
+      <ul class="tips-grid two">
+        <li><a class="tip" href="https://www.instagram.com/p/DZ8A1ZVILiW/" target="_blank" rel="noopener">
+          <span class="tip-media"><picture><source srcset="img/poradnik-krokodyl.webp" type="image/webp"><img src="img/poradnik-krokodyl.jpg" alt="" width="540" height="960" loading="lazy"></picture><video data-mp4="img/poradnik-krokodyl.mp4" data-webm="img/poradnik-krokodyl.webm" muted loop playsinline disablepictureinpicture preload="none" aria-hidden="true" tabindex="-1"></video><span class="tip-views">70 tys.+ wyświetleń</span></span>
+          <span class="tip-body"><span class="k">Otwarta woda · triathlon</span><b>Oko krokodyla</b><span class="d">Podnosisz całą głowę, żeby zobaczyć boję, i toniesz od bioder. Wystarczy unieść nad wodę same oczy.</span><span class="go">Zobacz rolkę na Instagramie <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></span>
+        </a></li>
+        <li><a class="tip" href="https://www.instagram.com/p/Dc_hQzyoHrg/" target="_blank" rel="noopener">
+          <span class="tip-media"><picture><source srcset="img/poradnik-skraca.webp" type="image/webp"><img src="img/poradnik-skraca.jpg" alt="" width="540" height="960" loading="lazy"></picture><video data-mp4="img/poradnik-skraca.mp4" data-webm="img/poradnik-skraca.webm" muted loop playsinline disablepictureinpicture preload="none" aria-hidden="true" tabindex="-1"></video><span class="tip-views">50 tys.+ wyświetleń</span></span>
+          <span class="tip-body"><span class="k">Basen · kraul</span><b>Ten błąd cię skraca</b><span class="d">Pływasz płasko, tułów stoi, a ręka nie sięga daleko. Poprawka: ruch zaczyna się w tułowiu.</span><span class="go">Zobacz rolkę na Instagramie <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></span>
+        </a></li>
+      </ul>
+      <div class="tips-cta">
+        <p>Chcesz, żebym zobaczył Twój kraul na żywo?</p>
+        <a class="btn btn-j" href="https://calendar.app.google/oh15gMd5uZZ4uTGr5" target="_blank" rel="noopener"><img class="bface" src="img/twarz-jakub.jpg" alt="" width="56" height="56">Zobacz wolne terminy <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
+        <a class="btn btn-line" href="https://www.instagram.com/jakubnachyla/" target="_blank" rel="noopener">Więcej na Instagramie</a>
       </div>
     </div>
   </section>
@@ -1125,8 +1174,16 @@ footer a:hover{color:var(--deep-fg)}
   /* pasek rezerwacji na telefonie chowa się przy sekcji zapisów */
   var bar=document.getElementById("mbar"), target=document.getElementById("rezerwacja");
   if(bar&&target&&("IntersectionObserver" in window)){
-    new IntersectionObserver(function(es){ es.forEach(function(e){ bar.classList.toggle("hide", e.isIntersecting); }); },{threshold:0.15}).observe(target);
+    /* pasek znika przy terminach na pierwszym ekranie i przy rezerwacji */
+    var seen={}, mio=new IntersectionObserver(function(es){ es.forEach(function(e){ seen[e.target.id]=e.isIntersecting; }); var h=false; for(var k in seen) if(seen[k]) h=true; bar.classList.toggle("hide",h); },{threshold:0.15});
+    mio.observe(target); var hw=document.getElementById("hero-wybor"); if(hw) mio.observe(hw);
   }
+  /* telefon: opis trenera rozwija się po „Więcej” */
+  document.querySelectorAll(".lead-coach .bio").forEach(function(p){
+    var b=document.createElement("button"); b.type="button"; b.className="tmore"; b.textContent="Więcej"; b.setAttribute("aria-expanded","false");
+    p.classList.add("short"); p.after(b);
+    b.addEventListener("click",function(){ var s=p.classList.toggle("short"); b.textContent=s?"Więcej":"Mniej"; b.setAttribute("aria-expanded",s?"false":"true"); });
+  });
 })();
 </script>
 <script>
