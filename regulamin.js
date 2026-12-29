@@ -33,6 +33,13 @@
   /* Strona testów (<html data-oferta="diagnostyka">) ma własne zasady: diagnostyka i abonament, nie lekcje. */
   function diag(){ return document.documentElement.getAttribute("data-oferta")==="diagnostyka"; }
 
+  /* U Kuby i Izy nie ma płatności online: gotówka albo przelew na konto Jakuba. */
+  var U_KUBY_I_IZY='U Kuby i Izy płacisz gotówką na miejscu albo przelewem na konto <span style="white-space:nowrap">PL73 2910 0006 0000 0000 1057 0998</span> (Jakub Nachyła – Woda &amp; Fitness).';
+  function platnosc(instr){
+    if(instr==="Kuba Strządała"||instr==="Izabela Kusak") return U_KUBY_I_IZY+' Płacisz przed lekcją.';
+    return 'Płatność przelewem albo gotówką na miejscu, przed lekcją. Pakiet lekcji z Jakubem także online: kartą albo BLIK-iem.'+(instr?'':' '+U_KUBY_I_IZY);
+  }
+
   function form(instr){
     var d=diag();
     return '<h2>Zanim zarezerwujesz</h2>'+
@@ -47,7 +54,7 @@
       '<ul>'+
       '<li>Lekcja 45 min 120 zł, 60 min 140 zł. Pakiet 5 lekcji: 550 zł (45 min) lub 650 zł (60 min), ważny 10 tygodni, potem voucher na 90 dni.</li>'+
       '<li>Odwołanie do 24 h przed lekcją jest bezpłatne. Później lekcja jest płatna. Nagła choroba lub wypadek zgłoszone przed lekcją: bez opłaty.</li>'+
-      '<li>Płatność przelewem albo gotówką na miejscu, przed lekcją. Pakiet lekcji z Jakubem także online: kartą albo BLIK-iem. Bilet na basen kupujesz osobno.</li>'+
+      '<li>'+platnosc(instr)+' Bilet na basen kupujesz osobno.</li>'+
       '<li>Z pakietu możesz zrezygnować w każdej chwili ze zwrotem za niewykorzystane lekcje. Przy zakupie na odległość masz też 14 dni na odstąpienie od umowy (nie dotyczy lekcji z ustalonym terminem).</li>'+
       '</ul>')+
       '<label><input type="checkbox" class="wf-c1"><span>Przeczytałem/-am <a href="regulamin.html" target="_blank" rel="noopener">Regulamin</a> i <a href="polityka-prywatnosci.html" target="_blank" rel="noopener">Politykę prywatności</a> i akceptuję Regulamin.</span></label>'+
