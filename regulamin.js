@@ -78,11 +78,28 @@
       '<div class="wf-act"><button type="button" class="wf-go" disabled>Przejdź do płatności</button><button type="button" class="wf-no">Wróć</button></div>';
   }
 
+  /* Oferta zdalna (data-kup="wideo", "nagranie", "prowadzenie"): osobne zasady, okno przed każdym zakupem. */
+  var ZDALNE={
+    wideo:{t:"Wideoanaliza kraula: 250 zł",l:["Nagrywasz się telefonem i przysyłasz mi link do filmu. Instrukcję dostajesz po zapłacie.","Analizę dostajesz w ciągu 7 dni od dnia, w którym mam zapłatę i film."]},
+    nagranie:{t:"Wideoanaliza z nagraniem na Goczusiu: 350 zł",l:["Po zapłacie ustalamy termin na basenie Goczuś w Goczałkowicach-Zdroju. Bilet na basen kupujesz osobno.","Analizę dostajesz w ciągu 7 dni od nagrania.","Termin odwołujesz najpóźniej 24 godziny wcześniej."]},
+    prowadzenie:{t:"Prowadzenie zdalne, miesiąc: 400 zł",l:["Dwa plany, każdy na dwa tygodnie. W pierwszym miesiącu także wideoanaliza z Twojego filmu.","Pierwszy plan dostajesz w ciągu 7 dni od dnia, w którym mam zapłatę, film i ankietę startową.","Płacisz raz, za jeden miesiąc. Nic nie odnawia się samo."]}
+  };
+  function formZdalne(z){
+    return '<h2>Zanim kupisz</h2>'+
+      '<p class="wf-who"><strong>'+z.t+'.</strong> Umowę zawierasz z Jakubem Nachyłą.</p>'+
+      '<ul>'+z.l.map(function(x){ return '<li>'+x+'</li>'; }).join("")+
+      '<li>Masz 14 dni na odstąpienie od umowy. Na stronie płatności wybierasz, czy zaczynam od razu, czy po 14 dniach. Gdy zacznę od razu, płacisz za to, co już zrobiłem, a po wykonaniu całości prawo odstąpienia wygasa.</li>'+
+      '</ul>'+
+      '<label><input type="checkbox" class="wf-c1"><span>Mam skończone 18 lat i przepłynę kraulem co najmniej 25 metrów.</span></label>'+
+      '<label><input type="checkbox" class="wf-c2"><span>Znam i akceptuję <a href="zasady-prowadzenia-zdalnego.html" target="_blank" rel="noopener">Zasady wideoanalizy i prowadzenia zdalnego</a>. Znam <a href="polityka-prywatnosci.html" target="_blank" rel="noopener">Politykę prywatności</a>.</span></label>'+
+      '<div class="wf-act"><button type="button" class="wf-go" disabled>Przejdź do płatności</button><button type="button" class="wf-no">Wróć</button></div>';
+  }
+
   function wire(root,onGo,onNo,kup){
     var c1=root.querySelector(".wf-c1"), c2=root.querySelector(".wf-c2"), go=root.querySelector(".wf-go"), no=root.querySelector(".wf-no");
     function upd(){ go.disabled=!(c1.checked&&c2.checked); }
     c1.addEventListener("change",upd); c2.addEventListener("change",upd);
-    go.addEventListener("click",function(){ remember(kup); onGo(); });
+    go.addEventListener("click",function(){ if(kup!=="zdalne") remember(kup); onGo(); });
     if(no) no.addEventListener("click",onNo);
     setTimeout(function(){ c1.focus(); },30);
   }
@@ -95,9 +112,9 @@
       modal.addEventListener("click",function(e){ if(e.target===modal) close(); });
       document.addEventListener("keydown",function(e){ if(e.key==="Escape"&&!modal.hidden) close(); });
     }
-    modal.innerHTML='<div class="wf-box">'+(kup?formKup(kup):form(who(href)))+'</div>';
+    modal.innerHTML='<div class="wf-box">'+(ZDALNE[kup]?formZdalne(ZDALNE[kup]):kup?formKup(kup):form(who(href)))+'</div>';
     modal.hidden=false; document.body.style.overflow="hidden";
-    wire(modal,function(){ var h=pending, p=pendingKup; close(); if(p) location.href=h; else window.open(h,"_blank","noopener"); },close,!!kup);
+    wire(modal,function(){ var h=pending, p=pendingKup; close(); if(p) location.href=h; else window.open(h,"_blank","noopener"); },close,ZDALNE[kup]?"zdalne":!!kup);
   }
   function close(){ if(modal){ modal.hidden=true; } document.body.style.overflow=""; pending=null; }
 
@@ -110,7 +127,7 @@
 
   document.addEventListener("click",function(e){
     var b=e.target.closest&&e.target.closest("a[data-kup]");
-    if(b){ if(!ok(KUP)){ e.preventDefault(); e.stopPropagation(); open(b.href,b.getAttribute("data-kup")); } return; }
+    if(b){ if(ZDALNE[b.getAttribute("data-kup")]||!ok(KUP)){ e.preventDefault(); e.stopPropagation(); open(b.href,b.getAttribute("data-kup")); } return; }
     var a=e.target.closest&&e.target.closest('a[href*="calendar.app.google"]');
     if(!a||ok()) return;
     e.preventDefault(); e.stopPropagation(); open(a.href);

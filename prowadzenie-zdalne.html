@@ -74,6 +74,14 @@
   },
   {
    "@type": "Question",
+   "name": "Jak płacę?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Online, kartą albo BLIK-iem, prosto z tej strony. Możesz też przelewem albo gotówką. Płacisz z góry, raz. Karta nie jest obciążana co miesiąc."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Jak zrezygnować z prowadzenia?",
    "acceptedAnswer": {
     "@type": "Answer",
@@ -757,6 +765,12 @@ footer a:hover{color:var(--deep-fg)}
 }
 @media (prefers-reduced-motion: reduce){.hq-t,.hq-t svg{transition:none}.hq-t:hover,.hq-t:hover svg{transform:none}}
 </style>
+<style>
+.kupuj{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:8px}
+.btn-obrys{border:2px solid var(--jakub);color:var(--fg)}.btn-obrys:hover{transform:translateY(-1px)}
+.kup-info{margin:20px 0 0;color:var(--muted)}
+@media (max-width:560px){.kupuj .btn{width:100%}}
+</style>
 </head>
 <body>
 <header class="topbar">
@@ -855,6 +869,10 @@ footer a:hover{color:var(--deep-fg)}
             <li>Zestaw ćwiczeń pod te błędy, do zrobienia w rozgrzewce</li>
             <li>Gotowe do 7 dni od nagrania na Goczusiu albo od zapłaty i przysłania filmu</li>
           </ul>
+          <div class="kupuj">
+            <a class="btn btn-j" href="https://buy.stripe.com/7sYdRb4A0fqF3LocaN5gc07?locale=pl" data-kup="wideo" data-ev="kup-wideo" aria-label="Kup online wideoanalizę z Twojego filmu, 250 zł">Kup online: 250 zł</a>
+            <a class="btn btn-obrys" href="https://buy.stripe.com/eVq14pgiI0vL1Dg3Eh5gc08?locale=pl" data-kup="nagranie" data-ev="kup-nagranie" aria-label="Kup online wideoanalizę z nagraniem na Goczusiu, 350 zł">Z nagraniem: 350 zł</a>
+          </div>
         </div>
         <div class="path">
           <p class="label">Co miesiąc</p>
@@ -867,8 +885,12 @@ footer a:hover{color:var(--deep-fg)}
             <li>Masz pytanie albo coś Ci wypadło? Piszesz do mnie</li>
             <li>Miesiąc po miesiącu, bez umowy na rok</li>
           </ul>
+          <div class="kupuj">
+            <a class="btn btn-j" href="https://buy.stripe.com/dRm5kF9Uk0vL0zceiV5gc09?locale=pl" data-kup="prowadzenie" data-ev="kup-prowadzenie" aria-label="Kup online miesiąc prowadzenia zdalnego, 400 zł">Kup online: 400 zł</a>
+          </div>
         </div>
       </div>
+      <p class="kup-info">Online płacisz kartą albo BLIK-iem. Wolisz przelew, gotówkę albo najpierw pogadać? <a href="#kontakt">Napisz do mnie</a>.</p>
     </div>
   </section>
 
@@ -946,6 +968,10 @@ footer a:hover{color:var(--deep-fg)}
           <details>
             <summary>Co, jak zachoruję albo wypadnie mi tydzień?<span class="ic" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="1.6" fill="none"/></svg></span></summary>
             <p>Piszesz do mnie, a ja przestawiam plan. Nie nadrabiasz na siłę.</p>
+          </details>
+          <details>
+            <summary>Jak płacę?<span class="ic" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="1.6" fill="none"/></svg></span></summary>
+            <p>Online, kartą albo BLIK-iem, prosto z tej strony. Możesz też przelewem albo gotówką. Płacisz z góry, raz. Karta nie jest obciążana co miesiąc.</p>
           </details>
           <details>
             <summary>Jak zrezygnować z prowadzenia?<span class="ic" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="1.6" fill="none"/></svg></span></summary>
@@ -1166,6 +1192,7 @@ footer a:hover{color:var(--deep-fg)}
   if(document.readyState==="complete") setTimeout(start,0); else window.addEventListener("load",function(){ setTimeout(start,0); });
 })();
 </script>
+<script src="regulamin.js" defer></script>
 <script src="pomiar.js" defer></script>
 </body>
 </html>
