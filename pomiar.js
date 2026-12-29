@@ -6,7 +6,7 @@
   "use strict";
   var SITE="wodaifitness"; /* nazwa konta: https://SITE.goatcounter.com */
   var CAL={oh15gMd5uZZ4uTGr5:"jakub",XdePtHMeZuQZpZiy5:"kuba",LEUizwAQN2vpZLUg6:"iza"};
-  var WHO={dziecko:"kuba",zero:"kuba",plywa:"jakub",sluzby:"jakub"};
+  var WHO={dziecko:"kuba",zero:"kuba",plywa:"jakub",sluzby:"jakub",iza:"iza"};
   var last=null;
 
   if(!/^(localhost|127\.|0\.0\.0\.0)/.test(location.hostname) || /[?&]pomiar-test/.test(location.search)){
