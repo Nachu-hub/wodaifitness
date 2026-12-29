@@ -4,10 +4,11 @@
 (function(){
   "use strict";
   var KEY="wf_regulamin_2026-11"+(document.documentElement.getAttribute("data-oferta")==="diagnostyka"?"-diag":""), INSTR={oh15gMd5uZZ4uTGr5:"Jakub Nachyła",XdePtHMeZuQZpZiy5:"Kuba Strządała",LEUizwAQN2vpZLUg6:"Izabela Kusak"};
-  var pending=null, modal=null;
+  var KUP="wf_regulamin_2026-12-kup"; /* zakup pakietu online: osobna zgoda, obejmuje też późniejszą rezerwację */
+  var pending=null, pendingKup=null, modal=null;
 
-  function ok(){ try{ return !!localStorage.getItem(KEY) || !!sessionStorage.getItem(KEY); }catch(e){ return false; } }
-  function remember(){ var v=new Date().toISOString(); try{ localStorage.setItem(KEY,v); }catch(e){} try{ sessionStorage.setItem(KEY,v); }catch(e){} }
+  function ok(k){ k=k||KEY; try{ return !!localStorage.getItem(k) || !!sessionStorage.getItem(k); }catch(e){ return false; } }
+  function remember(kup){ var v=new Date().toISOString(); (kup?[KEY,KUP]:[KEY]).forEach(function(k){ try{ localStorage.setItem(k,v); }catch(e){} try{ sessionStorage.setItem(k,v); }catch(e){} }); }
   function who(href){ for(var k in INSTR){ if(href.indexOf(k)>-1) return INSTR[k]; } return null; }
 
   function css(){
@@ -46,7 +47,7 @@
       '<ul>'+
       '<li>Lekcja 45 min 120 zł, 60 min 140 zł. Pakiet 5 lekcji: 550 zł (45 min) lub 650 zł (60 min), ważny 10 tygodni, potem voucher na 90 dni.</li>'+
       '<li>Odwołanie do 24 h przed lekcją jest bezpłatne. Później lekcja jest płatna. Nagła choroba lub wypadek zgłoszone przed lekcją: bez opłaty.</li>'+
-      '<li>Płatność przelewem, BLIK-iem albo gotówką na miejscu, przed lekcją. Bilet na basen kupujesz osobno.</li>'+
+      '<li>Płatność przelewem albo gotówką na miejscu, przed lekcją. Pakiet lekcji z Jakubem także online: kartą albo BLIK-iem. Bilet na basen kupujesz osobno.</li>'+
       '<li>Z pakietu możesz zrezygnować w każdej chwili ze zwrotem za niewykorzystane lekcje. Przy zakupie na odległość masz też 14 dni na odstąpienie od umowy (nie dotyczy lekcji z ustalonym terminem).</li>'+
       '</ul>')+
       '<label><input type="checkbox" class="wf-c1"><span>Przeczytałem/-am <a href="regulamin.html" target="_blank" rel="noopener">Regulamin</a> i <a href="polityka-prywatnosci.html" target="_blank" rel="noopener">Politykę prywatności</a> i akceptuję Regulamin.</span></label>'+
@@ -54,26 +55,42 @@
       '<div class="wf-act"><button type="button" class="wf-go" disabled>Przejdź do kalendarza</button><button type="button" class="wf-no">Wróć</button></div>';
   }
 
-  function wire(root,onGo,onNo){
+  /* Zakup pakietu online (linki z data-kup="45" lub "60"): lekcje prowadzi Jakub. */
+  function formKup(m){
+    return '<h2>Zanim kupisz pakiet</h2>'+
+      '<p class="wf-who">Umowę zawierasz z Jakubem Nachyłą. To Jakub prowadzi lekcje z tego pakietu.</p>'+
+      '<ul>'+
+      '<li>'+(m==="60"?'5 lekcji po 60 min: 650 zł.':'5 lekcji po 45 min: 550 zł.')+' Pakiet jest ważny 10 tygodni od pierwszej lekcji, potem voucher na 90 dni.</li>'+
+      '<li>Po zapłacie rezerwujesz pierwszą lekcję w kalendarzu. Kolejne terminy ustalacie na zajęciach.</li>'+
+      '<li>Odwołanie do 24 h przed lekcją jest bezpłatne. Później lekcja z pakietu jest wykorzystana. Nagła choroba lub wypadek zgłoszone przed lekcją: lekcja nie przepada.</li>'+
+      '<li>Możesz zrezygnować w każdej chwili. Pieniądze za niewykorzystane lekcje wracają tym samym sposobem, którym płacisz. Masz też 14 dni na odstąpienie od umowy.</li>'+
+      '<li>Bilet na basen kupujesz osobno.</li>'+
+      '</ul>'+
+      '<label><input type="checkbox" class="wf-c1"><span>Przeczytałem/-am <a href="regulamin.html" target="_blank" rel="noopener">Regulamin</a> i <a href="polityka-prywatnosci.html" target="_blank" rel="noopener">Politykę prywatności</a> i akceptuję Regulamin.</span></label>'+
+      '<label><input type="checkbox" class="wf-c2"><span>Chcę zacząć zajęcia przed upływem 14 dni od zakupu. Wiem, że po wykorzystaniu całego pakietu tracę prawo odstąpienia, a przy odstąpieniu w trakcie płacę za odbyte lekcje proporcjonalnie.</span></label>'+
+      '<div class="wf-act"><button type="button" class="wf-go" disabled>Przejdź do płatności</button><button type="button" class="wf-no">Wróć</button></div>';
+  }
+
+  function wire(root,onGo,onNo,kup){
     var c1=root.querySelector(".wf-c1"), c2=root.querySelector(".wf-c2"), go=root.querySelector(".wf-go"), no=root.querySelector(".wf-no");
     function upd(){ go.disabled=!(c1.checked&&c2.checked); }
     c1.addEventListener("change",upd); c2.addEventListener("change",upd);
-    go.addEventListener("click",function(){ remember(); onGo(); });
+    go.addEventListener("click",function(){ remember(kup); onGo(); });
     if(no) no.addEventListener("click",onNo);
     setTimeout(function(){ c1.focus(); },30);
   }
 
-  function open(href){
-    css(); pending=href;
+  function open(href,kup){
+    css(); pending=href; pendingKup=kup||null;
     if(!modal){
       modal=document.createElement("div"); modal.className="wf-gate"; modal.setAttribute("role","dialog"); modal.setAttribute("aria-modal","true"); modal.setAttribute("aria-label","Akceptacja Regulaminu");
       document.body.appendChild(modal);
       modal.addEventListener("click",function(e){ if(e.target===modal) close(); });
       document.addEventListener("keydown",function(e){ if(e.key==="Escape"&&!modal.hidden) close(); });
     }
-    modal.innerHTML='<div class="wf-box">'+form(who(href))+'</div>';
+    modal.innerHTML='<div class="wf-box">'+(kup?formKup(kup):form(who(href)))+'</div>';
     modal.hidden=false; document.body.style.overflow="hidden";
-    wire(modal,function(){ var h=pending; close(); window.open(h,"_blank","noopener"); },close);
+    wire(modal,function(){ var h=pending, p=pendingKup; close(); if(p) location.href=h; else window.open(h,"_blank","noopener"); },close,!!kup);
   }
   function close(){ if(modal){ modal.hidden=true; } document.body.style.overflow=""; pending=null; }
 
@@ -85,10 +102,12 @@
   }
 
   document.addEventListener("click",function(e){
+    var b=e.target.closest&&e.target.closest("a[data-kup]");
+    if(b){ if(!ok(KUP)){ e.preventDefault(); e.stopPropagation(); open(b.href,b.getAttribute("data-kup")); } return; }
     var a=e.target.closest&&e.target.closest('a[href*="calendar.app.google"]');
     if(!a||ok()) return;
     e.preventDefault(); e.stopPropagation(); open(a.href);
   },true);
 
-  window.WF_GATE={ok:ok,open:open,inline:inline,who:who};
+  window.WF_GATE={ok:function(){ return ok(); },open:open,inline:inline,who:who};
 })();
