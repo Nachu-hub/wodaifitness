@@ -496,6 +496,8 @@ p{margin:0}
 .r .n{font-weight:600}
 .r .p{font-family:var(--display);font-stretch:75%;font-variation-settings:"wdth" 75;font-weight:800;font-size:1.6rem;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
 .r .d{grid-column:1 / -1;color:var(--muted);font-size:var(--fs-sm)}
+.r .kup{grid-column:1 / -1;justify-self:start;margin-top:10px;min-height:44px}
+@media (max-width:560px){.r .kup{justify-self:stretch}}
 .pair-note{margin:14px 0 4px;padding:12px 14px;border-left:3px solid var(--accent);background:var(--line);border-radius:0 8px 8px 0;font-size:var(--fs-sm);color:var(--fg)}
 /* instruktorzy: kolor = tor */
 :root{--jakub:#2F6BFF;--on-jakub:#FFFFFF;--kuba:#FF8A1F;--on-kuba:#0B1A33}
@@ -1054,9 +1056,9 @@ footer a:hover{color:var(--deep-fg)}
       <div class="pricing">
         <div class="table">
           <div class="grp">Przygotowanie do testu sprawnościowego</div>
-          <div class="r"><span class="n">Diagnostyka</span><span class="p">280 zł</span><span class="d">2 spotkania: wszystkie próby z Twojego testu (pływanie, jeśli jest w teście) i plan przygotowań</span></div>
+          <div class="r"><span class="n">Diagnostyka</span><span class="p">280 zł</span><span class="d">2 spotkania: wszystkie próby z Twojego testu (pływanie, jeśli jest w teście) i plan przygotowań</span><a class="btn btn-j btn-sm kup" href="https://buy.stripe.com/DO_UZUPELNIENIA_d" data-kup="d" data-ev="zaplac-diagnostyka" aria-label="Zapłać online za diagnostykę, 280 zł">Zapłać online <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="2"/></svg></a></div>
           <div class="r"><span class="n">Abonament miesięczny</span><span class="p">od 430 zł</span><span class="d">Od 2&nbsp;spotkań w miesiącu. Liczba spotkań rośnie bliżej egzaminu.</span></div>
-          <p class="pair-note"><b>Jak płacisz:</b> przelewem lub BLIK-iem albo gotówką na miejscu.</p>
+          <p class="pair-note"><b>Jak płacisz:</b> za diagnostykę online: kartą albo BLIK-iem. Możesz też zapłacić przelewem albo gotówką na miejscu.</p>
         </div>
         <aside class="rules" id="zasady">
           <h3 class="cond">Odwoływanie spotkań</h3>

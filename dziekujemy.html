@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Dziękujemy za zakup pakietu | Woda &amp; Fitness</title>
+<title>Dziękujemy za zakup | Woda &amp; Fitness</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#08162E">
 <link rel="icon" type="image/png" href="img/favicon.png">
@@ -59,21 +59,33 @@ main .wrap{padding-block:48px 72px}
   <div class="wrap">
     <div class="ok" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.4 3.4L13 4.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
     <h1>Dzięki za zakup!</h1>
-    <p class="lead"><span id="pakiet">Masz pakiet 5 lekcji.</span> Teraz wybierz termin pierwszej.</p>
-    <p><a class="go" href="https://calendar.app.google/oh15gMd5uZZ4uTGr5" target="_blank" rel="noopener">Zarezerwuj pierwszą lekcję <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="2"/></svg></a></p>
-    <ul class="kroki">
+    <p class="lead" id="lead"><span id="pakiet">Masz pakiet 5 lekcji.</span> Teraz wybierz termin pierwszej.</p>
+    <p><a class="go" href="https://calendar.app.google/oh15gMd5uZZ4uTGr5" target="_blank" rel="noopener"><span id="go-txt">Zarezerwuj pierwszą lekcję</span> <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="2"/></svg></a></p>
+    <ul class="kroki" id="kroki">
       <li><strong>W kalendarzu dopisz „pakiet”.</strong> Kolejne terminy ustalimy na zajęciach.</li>
       <li><strong>Pakiet jest ważny 10 tygodni od pierwszej lekcji.</strong> Zacznij w ciągu 30 dni od zapłaty, bo potem ten czas i tak rusza.</li>
       <li><strong>Bilet na basen kupujesz osobno</strong>, w kasie pływalni Goczuś.</li>
       <li><strong>Nie pasuje żaden termin?</strong> Zadzwoń albo napisz SMS: <a href="tel:+48691325011">691 325 011</a>.</li>
     </ul>
-    <p class="muted" style="margin-top:28px">Lekcje prowadzi Jakub Nachyła. Zasady: <a href="regulamin.html">Regulamin</a>.</p>
+    <p class="muted" id="kto" style="margin-top:28px">Lekcje prowadzi Jakub Nachyła. Zasady: <a href="regulamin.html">Regulamin</a>.</p>
   </div>
 </main>
 <script>
 (function(){
   var m=(location.search.match(/[?&]pakiet=(45|60)(?:&|$)/)||[])[1];
   if(m) document.getElementById("pakiet").textContent="Masz pakiet 5 lekcji po "+m+" min.";
+  /* ?usluga=lekcja-45 | lekcja-60 | diagnostyka */
+  var u=(location.search.match(/[?&]usluga=(lekcja-45|lekcja-60|diagnostyka)(?:&|$)/)||[])[1];
+  if(!u) return;
+  var d=u==="diagnostyka", $=function(id){ return document.getElementById(id); };
+  if(d) document.documentElement.setAttribute("data-oferta","diagnostyka"); /* okno przed kalendarzem z zasadami diagnostyki */
+  $("lead").textContent=(d?"Diagnostyka jest opłacona.":"Lekcja "+u.slice(-2)+" min jest opłacona.")+" Masz już termin? To wszystko. Nie masz? Wybierz go teraz.";
+  $("go-txt").textContent=d?"Wybierz termin spotkania":"Zarezerwuj lekcję";
+  $("kto").firstChild.nodeValue=(d?"Diagnostykę":"Lekcję")+" prowadzi Jakub Nachyła. Zasady: ";
+  var li=$("kroki").children;
+  li[0].innerHTML="<strong>W kalendarzu dopisz „opłacone online”.</strong> Wtedy wiem, że nic już nie płacisz.";
+  li[1].innerHTML=d?"<strong>Diagnostyka to 2 spotkania.</strong> Robisz wszystkie próby ze swojego testu i dostajesz plan przygotowań.":"<strong>Odwołanie do 24 h przed lekcją jest bezpłatne.</strong> Pieniądze wracają albo przechodzą na kolejny termin.";
+  if(d) li[2].innerHTML="<strong>Masz w teście pływanie?</strong> Bilet na basen kupujesz osobno.";
 })();
 </script>
 <script src="regulamin.js" defer></script>

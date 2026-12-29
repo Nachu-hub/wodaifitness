@@ -79,7 +79,7 @@
    "name": "Jak płacę?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Pakiet kupisz online: kartą albo BLIK-iem. Możesz też zapłacić przelewem albo gotówką na miejscu, przed lekcją. Pakiet płacisz z góry, najpóźniej przed pierwszą lekcją z pakietu."
+    "text": "Lekcję albo pakiet opłacisz online: kartą albo BLIK-iem. Możesz też zapłacić przelewem albo gotówką na miejscu, przed lekcją. Pakiet płacisz z góry, najpóźniej przed pierwszą lekcją z pakietu."
    }
   },
   {
@@ -539,7 +539,8 @@ p{margin:0}
 .r .n{font-weight:600}
 .r .p{font-family:var(--display);font-stretch:75%;font-variation-settings:"wdth" 75;font-weight:800;font-size:1.6rem;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
 .r .d{grid-column:1 / -1;color:var(--muted);font-size:var(--fs-sm)}
-/* pakiet online: przycisk pod ceną pakietu */
+/* płatność online: przycisk pod ceną (pakiet pełny, pojedyncza lekcja w obrysie) */
+.btn-kl{border-color:var(--jakub);color:var(--fg)}.btn-kl:hover{background:var(--jakub);color:var(--on-jakub)}
 .r .kup{grid-column:1 / -1;justify-self:start;margin-top:10px;min-height:44px}
 @media (max-width:560px){.r .kup{justify-self:stretch}}
 .pair-note{margin:14px 0 4px;padding:12px 14px;border-left:3px solid var(--accent);background:var(--line);border-radius:0 8px 8px 0;font-size:var(--fs-sm);color:var(--fg)}
@@ -892,11 +893,11 @@ footer a:hover{color:var(--deep-fg)}
       <div class="pricing">
         <div class="table">
           <div class="grp">Lekcje indywidualne</div>
-          <div class="r"><span class="n">Lekcja 45 min</span><span class="p">120 zł</span><span class="d">Jeden na jeden.</span></div>
-          <div class="r"><span class="n">Lekcja 60 min</span><span class="p">140 zł</span><span class="d">Jeden na jeden.</span></div>
+          <div class="r"><span class="n">Lekcja 45 min</span><span class="p">120 zł</span><span class="d">Jeden na jeden.</span><a class="btn btn-kl btn-sm kup" href="https://buy.stripe.com/DO_UZUPELNIENIA_l45" data-kup="l45" data-ev="zaplac-lekcja-45" aria-label="Zapłać online za lekcję 45 min z Jakubem, 120 zł">Zapłać online <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="2"/></svg></a></div>
+          <div class="r"><span class="n">Lekcja 60 min</span><span class="p">140 zł</span><span class="d">Jeden na jeden.</span><a class="btn btn-kl btn-sm kup" href="https://buy.stripe.com/DO_UZUPELNIENIA_l60" data-kup="l60" data-ev="zaplac-lekcja-60" aria-label="Zapłać online za lekcję 60 min z Jakubem, 140 zł">Zapłać online <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="2"/></svg></a></div>
           <div class="r"><span class="n">Pakiet 5 lekcji 45 min<span class="tag">50 zł taniej</span></span><span class="p">550 zł</span><span class="d">110 zł za lekcję, ważny 10 tygodni od pierwszej lekcji</span><a class="btn btn-j btn-sm kup" href="https://buy.stripe.com/aFa14pgiIdixa9McaN5gc05" data-kup="45" data-ev="kup-pakiet-45" aria-label="Kup pakiet online: 5 lekcji po 45 min, 550 zł">Kup pakiet online <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="2"/></svg></a></div>
           <div class="r"><span class="n">Pakiet 5 lekcji 60 min<span class="tag">50 zł taniej</span></span><span class="p">650 zł</span><span class="d">130 zł za lekcję, ważny 10 tygodni od pierwszej lekcji</span><a class="btn btn-j btn-sm kup" href="https://buy.stripe.com/4gMcN7feE7Yd81EcaN5gc06" data-kup="60" data-ev="kup-pakiet-60" aria-label="Kup pakiet online: 5 lekcji po 60 min, 650 zł">Kup pakiet online <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="2"/></svg></a></div>
-          <p class="pair-note"><b>Jak płacisz:</b> Pakiet kupisz online: kartą albo BLIK-iem. Możesz też zapłacić przelewem albo gotówką na miejscu, przed lekcją. Pakiet płacisz z góry, najpóźniej przed pierwszą lekcją z pakietu. W kalendarzu rezerwujesz pierwszą lekcję i dopisujesz „pakiet”, a kolejne terminy ustalacie na zajęciach.</p>
+          <p class="pair-note"><b>Jak płacisz:</b> Lekcję albo pakiet opłacisz online: kartą albo BLIK-iem. Możesz też zapłacić przelewem albo gotówką na miejscu, przed lekcją. Pakiet płacisz z góry, najpóźniej przed pierwszą lekcją z pakietu. W kalendarzu rezerwujesz pierwszą lekcję i dopisujesz „pakiet”, a kolejne terminy ustalacie na zajęciach.</p>
         </div>
         <aside class="rules" id="zasady">
           <h3 class="cond">Odwoływanie lekcji</h3>
@@ -1047,7 +1048,7 @@ footer a:hover{color:var(--deep-fg)}
           </details>
           <details>
             <summary>Jak płacę?<span class="ic" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="1.6" fill="none"/></svg></span></summary>
-            <p>Pakiet kupisz online: kartą albo BLIK-iem. Możesz też zapłacić przelewem albo gotówką na miejscu, przed lekcją. Pakiet płacisz z góry, najpóźniej przed pierwszą lekcją z pakietu.</p>
+            <p>Lekcję albo pakiet opłacisz online: kartą albo BLIK-iem. Możesz też zapłacić przelewem albo gotówką na miejscu, przed lekcją. Pakiet płacisz z góry, najpóźniej przed pierwszą lekcją z pakietu.</p>
           </details>
           <details>
             <summary>Jak odwołać lekcję?<span class="ic" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="1.6" fill="none"/></svg></span></summary>
