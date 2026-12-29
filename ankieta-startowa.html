@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ankieta startowa | Woda &amp; Fitness</title>
+<meta name="description" content="Ankieta startowa dla osób, które zaczynają prowadzenie zdalne u Jakuba Nachyły.">
+<!-- Link dostaje tylko klient po zapisie, dlatego noindex zostaje. -->
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#08162E">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<style>
+@font-face{font-family:"Archivo";font-style:normal;font-display:swap;font-weight:100 900;font-stretch:62% 125%;src:url(fonts/archivo-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Archivo";font-style:normal;font-display:swap;font-weight:100 900;font-stretch:62% 125%;src:url(fonts/archivo-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Instrument Sans";font-style:normal;font-display:swap;font-weight:400 700;font-stretch:75% 100%;src:url(fonts/instrument-sans-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Instrument Sans";font-style:normal;font-display:swap;font-weight:400 700;font-stretch:75% 100%;src:url(fonts/instrument-sans-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{--bg:#FFFFFF;--fg:#0B1A33;--muted:#56657C;--line:#E1E6ED;--link:#1B56D6;--deep:#08162E;--deep-fg:#F2F5F9;--accent:#1CB2F5;color-scheme:light}
+@media (prefers-color-scheme: dark){:root{--bg:#0A1424;--fg:#E9EEF5;--muted:#9AABC2;--line:#1E2F4C;--link:#8DB3FF;--deep:#071226;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:"Instrument Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:1.0625rem;line-height:1.65;-webkit-font-smoothing:antialiased}
+header{background:var(--deep);color:var(--deep-fg)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;min-height:64px}
+.wrap{max-width:760px;margin-inline:auto;padding-inline:24px}
+.mark{font-family:"Archivo","Arial Narrow",Arial,sans-serif;font-stretch:68%;font-weight:900;font-size:1.5rem;text-transform:uppercase;color:inherit;text-decoration:none}
+.mark i{font-style:normal;color:var(--accent)}
+header a.back{color:var(--deep-fg);font-size:.93rem}
+main .wrap{padding-block:56px 80px}
+h1{font-family:"Archivo","Arial Narrow",Arial,sans-serif;font-stretch:68%;font-weight:800;text-transform:uppercase;font-size:clamp(2.2rem,6vw,3.4rem);line-height:.95;margin:0 0 8px}
+h2{font-size:1.15rem;margin:36px 0 8px}
+p,li{color:var(--fg)}
+.muted{color:var(--muted);font-size:.95rem}
+ul{padding-left:1.2em}
+a{color:var(--link);text-underline-offset:3px}
+table{border-collapse:collapse;width:100%;font-size:.95rem;margin:8px 0 4px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px 8px 0;border-bottom:1px solid var(--line)}
+th{font-weight:700}
+</style>
+<style>
+:root{--btn:#1B56D6;--btn-fg:#fff;--soft:#F2F6FB;--field:#8794A8}
+@media (prefers-color-scheme: dark){:root{--btn:#8DB3FF;--btn-fg:#071226;--soft:#101D33;--field:#5F7394}}
+main .wrap{padding-block:36px 72px}
+h1{margin-bottom:14px}
+.part h2{font-family:"Archivo","Arial Narrow",Arial,sans-serif;font-stretch:68%;font-weight:800;text-transform:uppercase;font-size:1.9rem;line-height:1;margin:0 0 20px}
+.part h3{font-size:1.3rem;margin:32px 0 0}
+.bar{height:6px;border-radius:3px;background:var(--line);margin:20px 0 8px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);width:0}
+.where{color:var(--muted);font-size:.95rem;margin:0 0 24px}
+fieldset{border:0;margin:0 0 32px;padding:0;min-width:0}
+legend{font-weight:700;font-size:1.1rem;line-height:1.35;padding:0;margin-bottom:10px}
+.hint{color:var(--muted);font-size:.95rem;margin:-4px 0 10px}
+.o{display:flex;align-items:center;gap:12px;min-height:48px;padding:8px 14px;margin-bottom:8px;border:1px solid var(--line);border-radius:10px;cursor:pointer;line-height:1.35}
+.o:has(input:checked){border-color:var(--btn);background:var(--soft)}
+.o input{width:22px;height:22px;flex:none;margin:0;accent-color:var(--btn)}
+.f{display:block;font-size:.95rem;margin-bottom:12px}
+.f span{display:block;color:var(--muted);margin-bottom:4px}
+input[type=text],textarea,select{width:100%;min-height:48px;padding:10px 12px;border:1px solid var(--field);border-radius:10px;background:var(--bg);color:var(--fg);font:inherit;font-size:1rem}
+textarea{min-height:104px;resize:vertical;display:block}
+.more{margin:0 0 12px}
+.row{border-top:1px solid var(--line);padding:14px 0 2px}
+.row b{display:block;margin-bottom:8px}
+.cells{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:0 12px;align-items:end}
+.scale{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.scale label{position:relative;min-width:48px;min-height:48px;display:grid;place-items:center;border:1px solid var(--field);border-radius:10px;cursor:pointer}
+.scale input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.scale label:has(input:checked){background:var(--btn);color:var(--btn-fg);border-color:var(--btn)}
+button{font:inherit;cursor:pointer}
+.b{min-height:52px;padding:12px 22px;border-radius:12px;border:1px solid var(--btn);background:var(--btn);color:var(--btn-fg);font-weight:700}
+.b2{background:none;color:var(--link)}
+.nw{margin-top:6px;min-height:44px;padding:6px 14px;border-radius:10px;border:1px solid var(--line);background:none;color:var(--link)}
+.nav{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+:focus-visible,.o:has(input:focus-visible),.scale label:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:2px}
+.err{color:#B3261E;font-weight:700}
+@media (prefers-color-scheme: dark){.err{color:#FFB4AB}}
+#out{min-height:260px;font-size:.95rem}
+.clear{margin-top:36px;padding:0;border:0;background:none;color:var(--muted);text-decoration:underline;min-height:44px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="mark" href="./">Woda <i>&amp;</i> Fitness</a>
+    <a class="back" href="prowadzenie-zdalne.html">Prowadzenie zdalne</a>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <h1>Ankieta startowa</h1>
+    <div id="intro">
+      <p>Zajmie Ci to około 15 minut. Im więcej konkretów, tym lepszy pierwszy plan.</p>
+      <p><strong>Czegoś nie wiesz? Zaznacz „Nie wiem” albo opisz to własnymi słowami.</strong> To też jest dobra odpowiedź.</p>
+      <p>O zdrowiu tu nie pisz. O to zapytam osobno, po podpisaniu zgody.</p>
+      <p class="muted">Odpowiedzi zapisują się tylko w tej przeglądarce. Możesz przerwać i wrócić. Do mnie trafią dopiero, gdy wyślesz je e-mailem.</p>
+    </div>
+    <noscript><p><strong>Ankieta potrzebuje JavaScriptu.</strong> Napisz na <a href="mailto:wodaifitness@gmail.com">wodaifitness@gmail.com</a>, wyślę Ci pytania.</p></noscript>
+    <div id="app" hidden>
+      <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+      <p class="where" id="where" aria-live="polite"></p>
+      <form id="form" novalidate></form>
+      <section id="end" class="part" hidden>
+        <h2 tabindex="-1">Wyślij mi odpowiedzi</h2>
+        <p>Kliknij przycisk. Odpowiedzi się skopiują i otworzy się e-mail do mnie. Wklej je w treść i wyślij.</p>
+        <div class="nav"><button type="button" class="b" id="send">Skopiuj i otwórz e-mail</button><button type="button" class="b b2" id="copy">Tylko skopiuj</button></div>
+        <p id="msg" role="status" style="margin-top:14px"></p>
+        <p>E-mail się nie otworzył? Napisz na <a href="mailto:wodaifitness@gmail.com?subject=Ankieta%20startowa">wodaifitness@gmail.com</a> i wklej tekst.</p>
+        <label class="f"><span>Twoje odpowiedzi</span><textarea id="out" readonly></textarea></label>
+        <p class="muted">Dane dostaje Jakub Nachyła, żeby ułożyć i prowadzić Twój trening. Ile je trzymam i jakie masz prawa, opisuje <a href="polityka-prywatnosci.html">Polityka prywatności</a>.</p>
+      </section>
+      <p class="err" id="err" role="alert"></p>
+      <div class="nav"><button type="button" class="b b2" id="prev">Wstecz</button><button type="button" class="b" id="next">Dalej</button></div>
+      <button type="button" class="clear" id="clear">Wyczyść ankietę</button>
+    </div>
+  </div>
+</main>
+<script>
+{
+/* Pytania. k: r = jedna odpowiedź, c = kilka, a = opis, t = krótkie pola, g = tabela, s = skala.
+   „…” na końcu odpowiedzi = pole do dopisania. „!” na początku = wyklucza pozostałe odpowiedzi. */
+const P=[
+{h:'Część 1. Ty i Twój cel',q:[
+ {n:'1',t:'Kto pisze?',k:'t',f:['Imię i nazwisko','Telefon lub e-mail'],o:['Mam skończone 18 lat']},
+ {n:'2',t:'Ile masz lat?',k:'r',o:['18–29','30–39','40–49','50 lub więcej']},
+ {n:'3',t:'Do czego się szykujesz?',k:'c',o:['Triathlon','Test sprawnościowy','Lepszy kraul','Coś innego…'],f:['Nazwa startu lub testu i data']},
+ {n:'4',t:'Jaki wynik Cię ucieszy?',k:'c',o:['Ukończyć albo zaliczyć','Konkretny czas lub liczba punktów…','Pływać lżej i pewniej','!Nie wiem, pomóż mi to ustalić']},
+ {n:'5',t:'Dlaczego akurat teraz? I po czym poznasz za 3 miesiące, że idzie dobrze?',k:'a'}]},
+{h:'Część 2. Twój sport do dziś',q:[
+ {n:'6',t:'Od jak dawna trenujesz regularnie, czyli co najmniej 2 razy w tygodniu?',k:'r',o:['Jeszcze nie trenuję regularnie','Krócej niż rok','1–3 lata','4 lata lub dłużej']},
+ {n:'7',t:'Co trenowałeś lub trenowałaś wcześniej?',d:'Dyscyplina, ile lat, klub czy dla siebie.',k:'a'},
+ {n:'8',t:'Ostatnie 4 tygodnie, średnio',k:'g',r:['Pływanie','Rower','Bieganie','Siła'],c:['Ile razy w tygodniu','Ile minut jeden trening','Najdłuższy trening (km lub min)']},
+ {n:'9',t:'Jak te 4 tygodnie wypadają na tle Twojego zwykłego miesiąca?',k:'r',o:['Trenowałem lub trenowałam mniej','Tak samo','Więcej','Nie wiem'],f:['Przerwa dłuższa niż 2 tygodnie w ostatnim pół roku? Ile trwała']},
+ {n:'10',t:'Twoje najlepsze wyniki z ostatnich 12 miesięcy',d:'Co, wynik, kiedy.',k:'a'}]},
+{h:'Część 3. Kraul',q:[
+ {n:'11',t:'Skąd umiesz pływać kraulem?',k:'c',o:['Sam lub sama, z filmów','Lekcje w dorosłym wieku','Szkółka lub klub w dzieciństwie','Inaczej…']},
+ {n:'12',t:'Ile przepłyniesz kraulem bez przerwy?',k:'r',o:['25–100 m','100–400 m','400–1000 m','Ponad 1000 m','Nie wiem']},
+ {n:'13',t:'Twoje czasy w kraulu',d:'Nie znasz? Zostaw puste.',k:'g',r:['50 m','100 m','200 m','400 m'],c:['Czas','Kiedy',['Zmierzony czy na oko','zmierzony','na oko']]},
+ {n:'14',t:'Kiedy zaczyna być ciężko?',k:'r',o:['Po 25 m','Po 50 m','Po 100–200 m','Później','Nie wiem']},
+ {n:'15',t:'Co się wtedy dzieje?',d:'Zaznacz wszystko, co pasuje.',k:'c',o:['Brakuje mi powietrza','Nogi opadają','Ręce padają pierwsze','Łykam wodę przy oddechu','Macham rękami, a stoję w miejscu','Skręcam z toru','Coś innego albo własnymi słowami…','!Nie wiem']},
+ {n:'16',t:'Jak oddychasz?',k:'r',o:['Zawsze na prawo','Zawsze na lewo','Na obie strony','Jak wyjdzie','Nie wiem']},
+ {n:'17',t:'Jak czujesz się w głębokiej wodzie, od 1 (boję się) do 5 (pełen luz)?',k:'s',m:5},
+ {n:'18',t:'Jak wygląda Twój zwykły trening na basenie? Co już próbowałeś lub próbowałaś poprawić i co z tego wyszło?',k:'a'}]},
+{h:'Część 4. Twój tydzień',q:[
+ {n:'19',t:'Kiedy możesz trenować?',d:'Dni bez treningu zostaw puste.',k:'g',r:['Poniedziałek','Wtorek','Środa','Czwartek','Piątek','Sobota','Niedziela'],c:['Ile minut',['Pora','rano','w dzień','wieczorem','różnie'],['Basen możliwy?','tak','nie','nie wiem']]},
+ {n:'20',t:'Ile treningów w tygodniu zrobisz na pewno, nawet w słabszym tygodniu?',k:'t',f:['Liczba treningów']},
+ {n:'21',t:'Jaka jest Twoja praca?',d:'Zaznacz wszystko, co pasuje.',k:'c',o:['Siedząca','Fizyczna','Zmianowa albo z nockami','Grafik zmienia się z tygodnia na tydzień','Nie pracuję albo się uczę']},
+ {n:'22',t:'Wyjazdy albo tygodnie bez treningu w najbliższych 3 miesiącach',k:'a'},
+ {n:'23',t:'Co masz pod ręką?',k:'c',o:['Basen 25 m','Basen 50 m','Zegarek sportowy, jaki…','Pas do pomiaru tętna','Rower, jaki…','Trenażer','Miernik mocy','Drążek','Siłownia albo ciężary w domu','Deska, ósemka, płetwy lub łapki']}]},
+{h:'Część 5. Jak nam się będzie pracować',q:[
+ {n:'24',t:'Co najczęściej psuje Ci plan?',k:'c',o:['Brak czasu','Praca i zmiany','Nie wiem, co robić na treningu','Nuda','Zaczynam za mocno i odpadam','Trudno mi się zebrać','Coś innego…']},
+ {n:'25',t:'Był już trener albo gotowy plan? Co zadziałało, a co nie?',k:'a'},
+ {n:'26',t:'Które treningi lubisz, a których unikasz?',k:'a'},
+ {n:'27',t:'Jak mam pisać plan?',k:'r',o:['Krótko: co i ile','Dokładnie: tempo, przerwy, na co uważać','Dokładnie i z wyjaśnieniem, po co to robisz']},
+ {n:'28',t:'Jak bardzo Ci zależy, od 1 do 10? Czemu nie mniej?',k:'s',m:10,f:['Czemu nie mniej?']},
+ {n:'29',t:'Czego ode mnie oczekujesz? Co jeszcze mam wiedzieć?',k:'a'}]},
+{h:'Część 6. Tylko Twój cel',q:[
+ {g:'Triathlon',n:'T1',t:'Co masz za sobą?',k:'c',o:['!To będzie mój pierwszy start','Sprint (1/8)','Dystans olimpijski lub 1/4','1/2 (70.3)','Pełny dystans']},
+ {g:'Triathlon',n:'T2',t:'Ostatnie starty',k:'g',r:['Start 1','Start 2'],c:['Zawody i data','Dystans','Pływanie','Rower','Bieg','Razem']},
+ {g:'Triathlon',n:'T3',t:'Plan startów na sezon',d:'Zaznacz ten najważniejszy.',k:'a'},
+ {g:'Triathlon',n:'T4',t:'Ułóż od najmocniejszej do najsłabszej: pływanie, rower, bieg',k:'t',f:['Kolejność']},
+ {g:'Triathlon',n:'T5',t:'Rower',k:'t',f:['Najdłuższa jazda w ostatnich 3 miesiącach (km)','Średnia (km/h)']},
+ {g:'Triathlon',n:'T6',t:'Bieg, ostatnie czasy',k:'t',f:['5 km','10 km','21 km']},
+ {g:'Triathlon',n:'T7',t:'Wody otwarte i zakładki',k:'c',o:['Pływam w jeziorze lub w morzu','Mam piankę','Stresuje mnie tłum albo brak dna','Biegam prosto po rowerze','Jem i piję na treningach dłuższych niż 90 minut','!Nic z tego jeszcze nie robię']},
+ {g:'Test sprawnościowy',n:'S1',t:'Jaka służba lub uczelnia i kiedy test?',k:'t',f:['Służba lub uczelnia i data','Link do ogłoszenia']},
+ {g:'Test sprawnościowy',n:'S2',t:'Wpisz, ile robisz dziś',d:'Tylko próby ze swojego ogłoszenia. Nie znasz wyniku? Wpisz „nie wiem”.',k:'g',r:['Pływanie 50 m','Podciąganie na drążku','Zwis na ugiętych rękach','Bieg po kopercie','Beep test','Bieg 800 lub 1000 m','Bieg 10×10 m','Siady z leżenia','Rzut piłką lekarską','Inna'],c:[['Jest w moim teście?','tak','nie','nie wiem'],'Mój wynik dziś','Kiedy zmierzony']},
+ {g:'Test sprawnościowy',n:'S3',t:'To Twoje pierwsze podejście?',k:'r',o:['Tak','Nie. Co poszło dobrze, a co zatrzymało…']},
+ {g:'Test sprawnościowy',n:'S4',t:'Której próby boisz się najbardziej i dlaczego?',k:'a'},
+ {g:'Test sprawnościowy',n:'S5',t:'Gdzie możesz ćwiczyć próby?',k:'c',o:['Drążek','Hala albo równe boisko','Bieżnia lub odmierzona trasa','!Jeszcze nie mam gdzie']},
+ {g:'Lepszy kraul',n:'K1',t:'Co ma się zmienić najpierw?',k:'c',o:['Pływać dłużej bez przerwy, ile…','Pływać szybciej, dystans i czas…','Mniej się męczyć','Pewnie płynąć w jeziorze lub w morzu','!Nie wiem']},
+ {g:'Lepszy kraul',n:'K2',t:'Jakimi stylami jeszcze pływasz?',k:'a'},
+ {g:'Lepszy kraul',n:'K3',t:'Jakie ćwiczenia techniczne już znasz?',k:'a'}]}
+];
+const MAIL='wodaifitness@gmail.com', KEY='wf-ankieta';
+const $=i=>document.getElementById(i), form=$('form');
+const el=(t,p={},...c)=>{const e=Object.assign(document.createElement(t),p);e.append(...c);return e;};
+const clean=o=>o.replace(/^!/,'').replace(/…$/,'');
+let A={}, at=0;
+try{const s=JSON.parse(localStorage.getItem(KEY)||'{}');A=s.a||{};at=Math.min(+s.at||0,P.length);}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({a:A,at}));}catch(e){}};
+const set=(k,v)=>{if(v===''||v===false)delete A[k];else A[k]=v;save();$('err').textContent='';};
+const field=(k,label,area)=>{
+  const i=el(area?'textarea':'input',{id:k,value:A[k]||''}); if(!area)i.type='text';
+  i.addEventListener('input',()=>set(k,i.value)); return i;};
+const labeled=(k,label)=>el('label',{className:'f'},el('span',{textContent:label}),field(k));
+const pick=(k,c)=>{
+  if(typeof c==='string')return labeled(k,c);
+  const s=el('select',{id:k},el('option',{value:'',textContent:'wybierz'}),...c.slice(1).map(o=>el('option',{value:o,textContent:o})));
+  s.value=A[k]||''; s.addEventListener('change',()=>set(k,s.value));
+  return el('label',{className:'f'},el('span',{textContent:c[0]}),s);};
+
+function question(q){
+  const id='q'+q.n, box=el('fieldset',{id},el('legend',{textContent:q.n+'. '+q.t}));
+  if(q.d)box.append(el('p',{className:'hint',textContent:q.d}));
+  if(q.k==='a'){
+    const a=field(id+'-a','',true); a.setAttribute('aria-label',q.t);
+    const b=el('button',{type:'button',className:'nw',textContent:'Nie wiem'});
+    b.addEventListener('click',()=>{if(!a.value.trim()){a.value='nie wiem';set(a.id,a.value);}a.focus();});
+    box.append(a,b);
+  }
+  if(q.k==='g')q.r.forEach((r,i)=>{const w=el('div',{className:'row'},el('b',{textContent:r})),c=el('div',{className:'cells'},...q.c.map((x,j)=>pick(id+'-'+i+'-'+j,x)));w.setAttribute('role','group');w.setAttribute('aria-label',r);w.append(c);box.append(w);});
+  if(q.k==='s'){
+    const w=el('div',{className:'scale'});
+    for(let i=1;i<=q.m;i++){const r=el('input',{type:'radio',name:id,value:i,checked:A[id+'-s']===String(i)});r.addEventListener('change',()=>set(id+'-s',String(i)));w.append(el('label',{},r,String(i)));}
+    box.append(w);
+  }
+  const fields=(q.f||[]).map((f,i)=>labeled(id+'-f'+i,f));
+  if(q.k==='t')box.append(...fields);
+  const opts=[];
+  (q.o||[]).forEach((o,i)=>{
+    const k=id+'-o'+i, x=el('input',{type:q.k==='r'?'radio':'checkbox',name:id,id:k,checked:!!A[k]});
+    box.append(el('label',{className:'o'},x,el('span',{textContent:clean(o)})));
+    let more=null;
+    if(o.endsWith('…')){const t=field(k+'-t');t.setAttribute('aria-label',clean(o));t.placeholder='Napisz';more=el('div',{className:'more',hidden:!x.checked},t);box.append(more);}
+    opts.push({x,k,more,solo:o[0]==='!'});
+    x.addEventListener('change',()=>{
+      const me=opts[i];
+      if(x.checked)opts.forEach(p=>{if(p!==me&&(q.k==='r'||me.solo||p.solo))p.x.checked=false;});
+      opts.forEach(p=>{set(p.k,p.x.checked);if(p.more)p.more.hidden=!p.x.checked;});
+    });
+  });
+  if(q.k!=='t')box.append(...fields);
+  return box;
+}
+const goals=()=>P[0].q[2].o.filter((o,i)=>A['q3-o'+i]).map(clean);
+const visible=p=>p.q.filter(q=>!q.g||goals().includes(q.g));
+
+function show(focus){
+  const last=at===P.length;
+  form.hidden=last; $('end').hidden=!last; $('intro').hidden=at>0; $('next').hidden=last; $('prev').hidden=at===0;
+  $('err').textContent=''; $('msg').textContent='';
+  $('bar').style.width=Math.round(at/P.length*100)+'%';
+  $('where').textContent=last?'Gotowe. Zostało tylko wysłać.':'Część '+(at+1)+' z '+P.length;
+  if(last)$('out').value=text();
+  else{
+    const p=P[at],s=el('section',{className:'part'},el('h2',{textContent:p.h,tabIndex:-1})); let g='';
+    const list=visible(p);
+    list.forEach(q=>{if(q.g&&q.g!==g){g=q.g;s.append(el('h3',{textContent:g}));}s.append(question(q));});
+    if(!list.length)s.append(el('p',{textContent:'Tu nie masz pytań. Kliknij „Dalej”.'}));
+    form.replaceChildren(s);
+  }
+  if(focus){scrollTo(0,0);(last?$('end'):form).querySelector('h2').focus({preventScroll:true});}
+}
+function answer(q){
+  const id='q'+q.n,v=k=>(A[k]||'').toString().trim(),out=[];
+  if(q.k==='a'&&v(id+'-a'))out.push(v(id+'-a'));
+  if(q.k==='s'&&v(id+'-s'))out.push(v(id+'-s')+' na '+q.m);
+  if(q.k==='g')q.r.forEach((r,i)=>{const c=q.c.map((x,j)=>v(id+'-'+i+'-'+j)&&(typeof x==='string'?x:x[0])+': '+v(id+'-'+i+'-'+j)).filter(Boolean);if(c.length)out.push('- '+r+': '+c.join('; '));});
+  (q.o||[]).forEach((o,i)=>{const k=id+'-o'+i;if(A[k])out.push('- '+clean(o)+(o.endsWith('…')&&v(k+'-t')?': '+v(k+'-t'):''));});
+  (q.f||[]).forEach((f,i)=>{if(v(id+'-f'+i))out.push(f.replace(/\?$/,'')+': '+v(id+'-f'+i));});
+  return out;
+}
+function text(){
+  const no=[],t=['ANKIETA STARTOWA'];
+  P.forEach(p=>{const l=visible(p);if(!l.length)return;t.push('',p.h.toUpperCase());
+    l.forEach(q=>{const a=answer(q);if(a.length)t.push('',q.n+'. '+q.t,...a);else no.push(q.n);});});
+  if(no.length)t.push('','Bez odpowiedzi: '+no.join(', '));
+  return t.join('\n');
+}
+function check(){
+  if(at!==0)return true;
+  const miss=[['q1-f0','Wpisz imię i nazwisko.'],['q1-f1','Wpisz telefon lub e-mail.'],['q1-o0','Zaznacz, że masz skończone 18 lat. Prowadzę zdalnie tylko dorosłych.']].find(([k])=>!String(A[k]||'').trim())
+    ||(goals().length?null:['q3-o0','Zaznacz, do czego się szykujesz.']);
+  if(!miss)return true;
+  $(miss[0]).focus(); $('err').textContent=miss[1]; return false;
+}
+async function copy(){
+  try{await navigator.clipboard.writeText($('out').value);return true;}
+  catch(e){$('out').focus();$('out').select();try{return document.execCommand('copy');}catch(x){return false;}}
+}
+const said=ok=>{$('msg').textContent=ok?'Skopiowane. Teraz wklej tekst do e-maila i wyślij.':'Nie udało się skopiować. Zaznacz tekst niżej i skopiuj go ręcznie.';};
+$('copy').addEventListener('click',async()=>said(await copy()));
+$('send').addEventListener('click',async()=>{const ok=await copy();said(ok);if(ok)location.href='mailto:'+MAIL+'?subject='+encodeURIComponent('Ankieta startowa: '+(A['q1-f0']||''))+'&body='+encodeURIComponent('Wklej tutaj odpowiedzi z ankiety:\n\n');});
+$('next').addEventListener('click',()=>{if(!check())return;at++;save();show(true);});
+$('prev').addEventListener('click',()=>{at--;save();show(true);});
+form.addEventListener('submit',e=>e.preventDefault());
+let sure=0;
+$('clear').addEventListener('click',()=>{
+  if(!sure){sure=setTimeout(()=>{sure=0;$('clear').textContent='Wyczyść ankietę';},5000);$('clear').textContent='Na pewno? Kliknij jeszcze raz, skasuję wszystkie odpowiedzi';return;}
+  clearTimeout(sure);sure=0;$('clear').textContent='Wyczyść ankietę';A={};at=0;try{localStorage.removeItem(KEY);}catch(e){}show(true);});
+$('app').hidden=false; show(false);
+}
+</script>
+<script src="pomiar.js" defer></script>
+</body>
+</html>
